@@ -1,0 +1,291 @@
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
+  --assistant-right: 3px;
+  --assistant-bottom: calc(2.75rem + 1px);
+  --assistant-opacity: 1;
+}
+
+.app-shell--workspace {
+  --assistant-opacity: 0.63;
+}
+
+.app-shell--landing {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+.landing-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: rgba(16, 20, 26, 0.82);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: 0 8px 32px rgba(250, 189, 0, 0.04);
+}
+
+.landing-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.landing-topbar__brand,
+.landing-footer__brand {
+  color: var(--gold);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.landing-main {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
+  padding: 1.5rem 1rem 0.75rem;
+  overflow: hidden;
+}
+
+.landing-main > .route-scene {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.landing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem 0.5rem;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 198, 55, 0.12);
+  background: #0a0d14;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.landing-footer__meta,
+.landing-footer__links a {
+  color: rgba(181, 200, 223, 0.6);
+  font-family: var(--font-family-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 68.75rem) {
+  .landing-footer {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .landing-footer__meta,
+  .landing-footer__links a {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .landing-footer__links { gap: 0.45rem; flex-wrap: nowrap; }
+}
+
+.workspace-mobile-menu-button {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  min-height: 2.35rem;
+  padding: 0;
+  border-radius: var(--app-radius-control);
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.workspace-mobile-menu-button:hover {
+  color: var(--text);
+  background: var(--color-surface-hover);
+}
+
+.landing-footer__meta--status {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landing-footer__links {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.landing-footer__links a:hover {
+  color: var(--gold);
+}
+
+.landing-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.icon-button:hover {
+  color: var(--text);
+  background: var(--color-surface-hover);
+}
+
+.icon-button:active {
+  transform: scale(0.96);
+}
+
+.assistant-float {
+  position: absolute;
+  right: var(--assistant-right);
+  bottom: var(--assistant-bottom);
+  z-index: 1400;
+  pointer-events: auto;
+}
+
+.assistant-float .assistant-icon {
+  position: static;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--assistant-opacity);
+  color: var(--color-on-accent);
+  background: var(--color-accent-fill);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-raised);
+  transition: color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition);
+}
+
+.assistant-float .assistant-icon:hover {
+  opacity: 1;
+  color: var(--color-on-accent);
+  background: color-mix(in srgb, var(--color-accent-fill) 88%, black);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.assistant-float .assistant-icon svg {
+  display: block;
+}
+
+.glass-panel {
+  position: relative;
+  background: var(--surface-low);
+  border: 1px solid rgba(77, 70, 53, 0.15);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-ambient);
+  backdrop-filter: blur(24px);
+}
+
+.glass-panel__shine {
+  position: absolute;
+  top: 0;
+  left: 0.875rem;
+  right: 0.875rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.glass-panel--large {
+  width: min(100%, 53.75rem);
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+
+.dashboard-launcher-card-wrap {
+  position: relative;
+}
+
+.dashboard-launcher-card--toggle {
+  padding-right: 4.2rem;
+}
+
+.dashboard-launcher-inline-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.dashboard-launcher-inline-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.app-toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  max-width: min(28rem, calc(100vw - 3rem));
+  padding: 0.875rem 1rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 138, 138, 0.24);
+  background: rgba(67, 17, 17, 0.92);
+  color: #ffd4d4;
+  box-shadow: var(--shadow-ambient);
+}
+
+@media (max-width: 45rem) {
+  .landing-topbar {
+    padding: 1rem 1.125rem;
+  }
+
+  .landing-main {
+    padding: 1rem 0.875rem 0.5rem;
+  }
+
+  .glass-panel--large {
+    padding: 1rem 0.875rem 0.875rem;
+  }
+}

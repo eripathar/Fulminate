@@ -1,0 +1,490 @@
+{
+  "events": [
+    {
+      "id": "gstr2b-2026-11",
+      "title": "GSTR-2B Generation!",
+      "date": "2026-12-14",
+      "message": "November 2026 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "advance-tax-2026-12",
+      "title": "Advance tax",
+      "date": "2026-12-15",
+      "message": "Tax year 2026-27 · 75% cumulative advance tax, where applicable. Excludes eligible single-instalment presumptive taxpayers."
+    },
+    {
+      "id": "gstr3b-2026-11",
+      "title": "GSTR-3B",
+      "date": "2026-12-20",
+      "message": "November 2026 · Monthly filing"
+    },
+    {
+      "id": "gstr9-2025-26",
+      "title": "GSTR-9",
+      "date": "2026-12-31",
+      "message": "FY 2025-26 · Annual return, where applicable"
+    },
+    {
+      "id": "gstr9c-2025-26",
+      "title": "GSTR-9C",
+      "date": "2026-12-31",
+      "message": "FY 2025-26 · Reconciliation statement, where applicable"
+    },
+    {
+      "id": "tds-payment-2026-12",
+      "title": "TDS payment",
+      "date": "2027-01-07",
+      "message": "December 2026 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2026-12",
+      "title": "GSTR-1",
+      "date": "2027-01-11",
+      "message": "December 2026 · Monthly filing"
+    },
+    {
+      "id": "gstr1-qrmp-2026-12",
+      "title": "GSTR-1 · QRMP",
+      "date": "2027-01-13",
+      "message": "Oct–Dec 2026 · Quarterly filing"
+    },
+    {
+      "id": "gstr2b-2026-12",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-01-14",
+      "message": "December 2026 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2026-12",
+      "title": "GSTR-3B",
+      "date": "2027-01-20",
+      "message": "December 2026 · Monthly filing"
+    },
+    {
+      "id": "gstr3b-qrmp-22-2026-12",
+      "title": "GSTR-3B · QRMP (22nd)",
+      "date": "2027-01-22",
+      "message": "Oct–Dec 2026 · Quarterly filing. Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands, Lakshadweep."
+    },
+    {
+      "id": "gstr3b-qrmp-24-2026-12",
+      "title": "GSTR-3B · QRMP (24th)",
+      "date": "2027-01-24",
+      "message": "Oct–Dec 2026 · Quarterly filing. Himachal Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand, Odisha, Jammu and Kashmir, Ladakh, Chandigarh, Delhi."
+    },
+    {
+      "id": "tcs-statement-2026-12",
+      "title": "TCS statement",
+      "date": "2027-01-31",
+      "message": "Oct–Dec 2026 · Form 143, where applicable"
+    },
+    {
+      "id": "tds-statement-2026-12",
+      "title": "TDS statement",
+      "date": "2027-01-31",
+      "message": "Oct–Dec 2026 · Quarterly statement, where applicable"
+    },
+    {
+      "id": "tds-payment-2027-01",
+      "title": "TDS payment",
+      "date": "2027-02-07",
+      "message": "January 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-01",
+      "title": "GSTR-1",
+      "date": "2027-02-11",
+      "message": "January 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-01",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-02-14",
+      "message": "January 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-01",
+      "title": "GSTR-3B",
+      "date": "2027-02-20",
+      "message": "January 2027 · Monthly filing"
+    },
+    {
+      "id": "tds-payment-2027-02",
+      "title": "TDS payment",
+      "date": "2027-03-07",
+      "message": "February 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-02",
+      "title": "GSTR-1",
+      "date": "2027-03-11",
+      "message": "February 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-02",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-03-14",
+      "message": "February 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "advance-tax-2027-03",
+      "title": "Advance tax",
+      "date": "2027-03-15",
+      "message": "Tax year 2026-27 · 100% cumulative advance tax, where applicable. Presumptive taxpayers: full amount where applicable."
+    },
+    {
+      "id": "gstr3b-2027-02",
+      "title": "GSTR-3B",
+      "date": "2027-03-20",
+      "message": "February 2027 · Monthly filing"
+    },
+    {
+      "id": "tds-payment-govt-2027-03",
+      "title": "TDS payment",
+      "date": "2027-04-07",
+      "message": "March 2027 · Government deductors paying by challan"
+    },
+    {
+      "id": "gstr1-2027-03",
+      "title": "GSTR-1",
+      "date": "2027-04-11",
+      "message": "March 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr1-qrmp-2027-03",
+      "title": "GSTR-1 · QRMP",
+      "date": "2027-04-13",
+      "message": "Jan–Mar 2027 · Quarterly filing"
+    },
+    {
+      "id": "gstr2b-2027-03",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-04-14",
+      "message": "March 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-03",
+      "title": "GSTR-3B",
+      "date": "2027-04-20",
+      "message": "March 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr3b-qrmp-22-2027-03",
+      "title": "GSTR-3B · QRMP (22nd)",
+      "date": "2027-04-22",
+      "message": "Jan–Mar 2027 · Quarterly filing. Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands, Lakshadweep."
+    },
+    {
+      "id": "gstr3b-qrmp-24-2027-03",
+      "title": "GSTR-3B · QRMP (24th)",
+      "date": "2027-04-24",
+      "message": "Jan–Mar 2027 · Quarterly filing. Himachal Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand, Odisha, Jammu and Kashmir, Ladakh, Chandigarh, Delhi."
+    },
+    {
+      "id": "tds-payment-nongovt-2027-03",
+      "title": "TDS payment",
+      "date": "2027-04-30",
+      "message": "March 2027 · Non-government deductors (March exception)"
+    },
+    {
+      "id": "tds-payment-2027-04",
+      "title": "TDS payment",
+      "date": "2027-05-07",
+      "message": "April 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-04",
+      "title": "GSTR-1",
+      "date": "2027-05-11",
+      "message": "April 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-04",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-05-14",
+      "message": "April 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-04",
+      "title": "GSTR-3B",
+      "date": "2027-05-20",
+      "message": "April 2027 · Monthly filing"
+    },
+    {
+      "id": "tcs-statement-2027-03",
+      "title": "TCS statement",
+      "date": "2027-05-31",
+      "message": "Jan–Mar 2027 · Form 143, where applicable"
+    },
+    {
+      "id": "tds-statement-2027-03",
+      "title": "TDS statement",
+      "date": "2027-05-31",
+      "message": "Jan–Mar 2027 · Quarterly statement, where applicable"
+    },
+    {
+      "id": "tds-payment-2027-05",
+      "title": "TDS payment",
+      "date": "2027-06-07",
+      "message": "May 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-05",
+      "title": "GSTR-1",
+      "date": "2027-06-11",
+      "message": "May 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-05",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-06-14",
+      "message": "May 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "advance-tax-2027-06",
+      "title": "Advance tax",
+      "date": "2027-06-15",
+      "message": "Tax year 2027-28 · 15% cumulative advance tax, where applicable. Excludes eligible single-instalment presumptive taxpayers."
+    },
+    {
+      "id": "gstr3b-2027-05",
+      "title": "GSTR-3B",
+      "date": "2027-06-20",
+      "message": "May 2027 · Monthly filing"
+    },
+    {
+      "id": "tds-payment-2027-06",
+      "title": "TDS payment",
+      "date": "2027-07-07",
+      "message": "June 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-06",
+      "title": "GSTR-1",
+      "date": "2027-07-11",
+      "message": "June 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr1-qrmp-2027-06",
+      "title": "GSTR-1 · QRMP",
+      "date": "2027-07-13",
+      "message": "Apr–Jun 2027 · Quarterly filing"
+    },
+    {
+      "id": "gstr2b-2027-06",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-07-14",
+      "message": "June 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-06",
+      "title": "GSTR-3B",
+      "date": "2027-07-20",
+      "message": "June 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr3b-qrmp-22-2027-06",
+      "title": "GSTR-3B · QRMP (22nd)",
+      "date": "2027-07-22",
+      "message": "Apr–Jun 2027 · Quarterly filing. Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands, Lakshadweep."
+    },
+    {
+      "id": "gstr3b-qrmp-24-2027-06",
+      "title": "GSTR-3B · QRMP (24th)",
+      "date": "2027-07-24",
+      "message": "Apr–Jun 2027 · Quarterly filing. Himachal Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand, Odisha, Jammu and Kashmir, Ladakh, Chandigarh, Delhi."
+    },
+    {
+      "id": "tcs-statement-2027-06",
+      "title": "TCS statement",
+      "date": "2027-07-31",
+      "message": "Apr–Jun 2027 · Form 143, where applicable"
+    },
+    {
+      "id": "tds-statement-2027-06",
+      "title": "TDS statement",
+      "date": "2027-07-31",
+      "message": "Apr–Jun 2027 · Quarterly statement, where applicable"
+    },
+    {
+      "id": "tds-payment-2027-07",
+      "title": "TDS payment",
+      "date": "2027-08-07",
+      "message": "July 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-07",
+      "title": "GSTR-1",
+      "date": "2027-08-11",
+      "message": "July 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-07",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-08-14",
+      "message": "July 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-07",
+      "title": "GSTR-3B",
+      "date": "2027-08-20",
+      "message": "July 2027 · Monthly filing"
+    },
+    {
+      "id": "tds-payment-2027-08",
+      "title": "TDS payment",
+      "date": "2027-09-07",
+      "message": "August 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-08",
+      "title": "GSTR-1",
+      "date": "2027-09-11",
+      "message": "August 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-08",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-09-14",
+      "message": "August 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "advance-tax-2027-09",
+      "title": "Advance tax",
+      "date": "2027-09-15",
+      "message": "Tax year 2027-28 · 45% cumulative advance tax, where applicable. Excludes eligible single-instalment presumptive taxpayers."
+    },
+    {
+      "id": "gstr3b-2027-08",
+      "title": "GSTR-3B",
+      "date": "2027-09-20",
+      "message": "August 2027 · Monthly filing"
+    },
+    {
+      "id": "tds-payment-2027-09",
+      "title": "TDS payment",
+      "date": "2027-10-07",
+      "message": "September 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-09",
+      "title": "GSTR-1",
+      "date": "2027-10-11",
+      "message": "September 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr1-qrmp-2027-09",
+      "title": "GSTR-1 · QRMP",
+      "date": "2027-10-13",
+      "message": "Jul–Sep 2027 · Quarterly filing"
+    },
+    {
+      "id": "gstr2b-2027-09",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-10-14",
+      "message": "September 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-09",
+      "title": "GSTR-3B",
+      "date": "2027-10-20",
+      "message": "September 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr3b-qrmp-22-2027-09",
+      "title": "GSTR-3B · QRMP (22nd)",
+      "date": "2027-10-22",
+      "message": "Jul–Sep 2027 · Quarterly filing. Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands, Lakshadweep."
+    },
+    {
+      "id": "gstr3b-qrmp-24-2027-09",
+      "title": "GSTR-3B · QRMP (24th)",
+      "date": "2027-10-24",
+      "message": "Jul–Sep 2027 · Quarterly filing. Himachal Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand, Odisha, Jammu and Kashmir, Ladakh, Chandigarh, Delhi."
+    },
+    {
+      "id": "tcs-statement-2027-09",
+      "title": "TCS statement",
+      "date": "2027-10-31",
+      "message": "Jul–Sep 2027 · Form 143, where applicable"
+    },
+    {
+      "id": "tds-statement-2027-09",
+      "title": "TDS statement",
+      "date": "2027-10-31",
+      "message": "Jul–Sep 2027 · Quarterly statement, where applicable"
+    },
+    {
+      "id": "tds-payment-2027-10",
+      "title": "TDS payment",
+      "date": "2027-11-07",
+      "message": "October 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-10",
+      "title": "GSTR-1",
+      "date": "2027-11-11",
+      "message": "October 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-10",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-11-14",
+      "message": "October 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "gstr3b-2027-10",
+      "title": "GSTR-3B",
+      "date": "2027-11-20",
+      "message": "October 2027 · Monthly filing"
+    },
+    {
+      "id": "itc-16-4-2026-27",
+      "title": "ITC time limit · Sec. 16(4)",
+      "date": "2027-11-30",
+      "message": "FY 2026-27 · Take eligible ITC by 30 November or earlier furnishing of the relevant annual return, whichever is earlier."
+    },
+    {
+      "id": "tds-payment-2027-11",
+      "title": "TDS payment",
+      "date": "2027-12-07",
+      "message": "November 2027 · Regular deposits by challan, where applicable"
+    },
+    {
+      "id": "gstr1-2027-11",
+      "title": "GSTR-1",
+      "date": "2027-12-11",
+      "message": "November 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr2b-2027-11",
+      "title": "GSTR-2B Generation!",
+      "date": "2027-12-14",
+      "message": "November 2027 · Monthly recipients; generation subject to portal availability"
+    },
+    {
+      "id": "advance-tax-2027-12",
+      "title": "Advance tax",
+      "date": "2027-12-15",
+      "message": "Tax year 2027-28 · 75% cumulative advance tax, where applicable. Excludes eligible single-instalment presumptive taxpayers."
+    },
+    {
+      "id": "gstr3b-2027-11",
+      "title": "GSTR-3B",
+      "date": "2027-12-20",
+      "message": "November 2027 · Monthly filing"
+    },
+    {
+      "id": "gstr9-2026-27",
+      "title": "GSTR-9",
+      "date": "2027-12-31",
+      "message": "FY 2026-27 · Annual return, where applicable"
+    },
+    {
+      "id": "gstr9c-2026-27",
+      "title": "GSTR-9C",
+      "date": "2027-12-31",
+      "message": "FY 2026-27 · Reconciliation statement, where applicable"
+    }
+  ]
+}

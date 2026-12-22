@@ -1,0 +1,24 @@
+[
+  {
+    "ecosystem": "python",
+    "advisory": "CVE-2026-137940",
+    "package": "pillow",
+    "version": "13.0.0",
+    "scope": "core.txt",
+    "reason": "accepted-residual-risk",
+    "evidence": "GHSA-rr9w-vmjp-9cg9 rates the ImageMath crash Moderate and lists no patched release. A source review found no direct ImageMath calls in Fulminate. The maintainer accepted the remaining risk for this pre-alpha release.",
+    "approver": "Fulminate maintainer",
+    "expires": "2026-12-30"
+  },
+  {
+    "ecosystem": "python",
+    "advisory": "CVE-2026-137940",
+    "package": "pillow",
+    "version": "13.0.0",
+    "scope": "core-mcp-server.txt",
+    "reason": "accepted-residual-risk",
+    "evidence": "GHSA-rr9w-vmjp-9cg9 rates the ImageMath crash Moderate and lists no patched release. A source review found no direct ImageMath calls in Fulminate. The maintainer accepted the remaining risk for this pre-alpha release.",
+    "approver": "Fulminate maintainer",
+    "expires": "2026-12-30"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "identifier": "setup",
+  "description": "Receive only setup progress and completion events",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

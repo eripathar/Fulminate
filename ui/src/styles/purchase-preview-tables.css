@@ -1,0 +1,72 @@
+﻿.purchase-table-wrap,
+.purchase-split-list,
+.purchase-preview-stack {
+  max-height: 16.25rem;
+  overflow: auto;
+}
+
+.purchase-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-ui);
+}
+
+.purchase-table th,
+.purchase-table td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: left;
+}
+
+.purchase-table td.u-tabular-nums {
+  white-space: nowrap;
+}
+
+.purchase-split-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.625rem;
+  padding: 0.7rem;
+  border-radius: 0.8rem;
+  background: rgba(12, 16, 22, 0.54);
+}
+
+.purchase-split-row + .purchase-split-row {
+  margin-top: 0.625rem;
+}
+
+.purchase-split-row p,
+.purchase-split-row span,
+.purchase-preview-card p,
+.purchase-preview-card__members,
+.purchase-preview-empty {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--font-ui);
+}
+
+.purchase-split-row--blocked {
+  opacity: 0.6;
+}
+
+.purchase-preview-card {
+  padding: 0.7rem;
+  border-radius: 0.8rem;
+  background: rgba(12, 16, 22, 0.54);
+}
+
+.purchase-preview-card + .purchase-preview-card {
+  margin-top: 0.625rem;
+}
+
+.purchase-preview-card__warning {
+  color: #ff9cab;
+}
+
+.purchase-preview-card__summary {
+  margin-top: 0.625rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+

@@ -1,0 +1,121 @@
+.global-settings-modal__setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.6rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(77, 70, 53, 0.18);
+  border-radius: 0.45rem;
+  background: rgba(49, 53, 60, 0.35);
+  color: #e5e2e1;
+  min-width: 0;
+}
+
+.global-settings-modal__setting > span {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.global-settings-modal__setting--button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font: inherit;
+}
+
+.global-settings-modal__setting--button:hover {
+  border-color: rgba(255, 198, 55, 0.32);
+  color: var(--gold);
+}
+
+.global-settings-modal__setting-main {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.global-settings-modal__setting-helper {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.global-settings-modal__info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.global-settings-browser__rail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.9rem;
+  background: rgba(9, 12, 17, 0.38);
+  backdrop-filter: blur(10px);
+}
+
+.global-settings-browser .global-settings-modal__setting {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  background: rgba(49, 53, 60, 0.28);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.global-settings-browser .global-settings-modal__setting:last-child {
+  margin-bottom: 0;
+}
+
+.global-settings-browser__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 0.72rem;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(208, 197, 175, 0.72);
+  font-size: 0.92rem;
+  font-weight: 800;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.global-settings-browser__option:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--color-surface-hover);
+}
+
+.global-settings-browser__option--active {
+  color: var(--color-on-accent);
+  background: var(--color-accent-fill);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.global-settings-browser__option:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.global-settings-llm {
+  margin-top: 0.15rem;
+}

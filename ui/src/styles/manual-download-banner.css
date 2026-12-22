@@ -1,0 +1,115 @@
+.manual-download-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 7, 11, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.manual-download-modal__panel {
+  width: min(400px, calc(100vw - 48px));
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(16, 20, 26, 0.96);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.48),
+    0 0 60px rgba(250, 189, 0, 0.06);
+  overflow: hidden;
+}
+
+.manual-download-modal__body {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px 20px 18px;
+}
+
+.manual-download-modal__icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 198, 55, 0.12);
+  color: #ffc637;
+  margin-top: 1px;
+}
+
+.manual-download-modal__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.manual-download-modal__label {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(208, 197, 175, 0.55);
+}
+
+.manual-download-modal__filename {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #dfe2eb;
+  word-break: break-all;
+  line-height: 1.35;
+}
+
+.manual-download-modal__meta {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(208, 197, 175, 0.55);
+}
+
+.manual-download-modal__error {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #ff9cab;
+}
+
+.manual-download-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 11px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.manual-download-modal__save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 198, 55, 0.35);
+  background: rgba(255, 198, 55, 0.1);
+  color: #ffc637;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.manual-download-modal__save-btn:hover:not(:disabled) {
+  background: rgba(255, 198, 55, 0.18);
+  border-color: rgba(255, 198, 55, 0.55);
+}
+
+.manual-download-modal__save-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}

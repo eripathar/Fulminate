@@ -1,0 +1,89 @@
+.client-state-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(38, 42, 49, 0.3);
+  border: 1px solid rgba(77, 70, 53, 0.18);
+  color: var(--text);
+}
+
+.client-state-card--error {
+  background: rgba(113, 29, 29, 0.25);
+  border-color: rgba(255, 99, 99, 0.24);
+}
+
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0 0.85rem;
+  border-radius: 4px;
+  border: 1px solid var(--ui-button-border);
+  color: var(--color-text-primary);
+  background: var(--ui-button-ghost-bg);
+  font-size: calc(var(--font-ui) * 0.92);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.ghost-button:hover:not(:disabled) {
+  color: var(--color-accent-text);
+  border-color: var(--ui-button-ghost-border-hover);
+  background: var(--ui-button-ghost-bg-hover);
+}
+
+.ghost-button:disabled,
+.pill-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.workspace-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--size-4);
+}
+
+@media (max-width: 30rem) {
+  .workspace-page-header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+.workspace-page-header__dashboard {
+  gap: 0.5rem;
+}
+
+.workspace-page-header__label {
+  margin: 0;
+  color: var(--color-accent-fill);
+  font-size: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-shadow: 0 1px 5px color-mix(in srgb, var(--color-accent-fill) 28%, transparent);
+  text-transform: uppercase;
+}
+
+.downloads-primary-button {
+  min-height: 2.7rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--app-radius-control);
+  background: var(--ui-button-primary-bg);
+  color: var(--color-on-accent);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: var(--shadow-ambient-theme);
+}
+
+.downloads-primary-button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.52;
+  cursor: not-allowed;
+}

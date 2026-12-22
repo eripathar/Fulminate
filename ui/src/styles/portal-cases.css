@@ -1,0 +1,34 @@
+.portal-cases-table-wrap { min-height: 0; overflow: auto; border: 1px solid var(--border-soft); border-radius: var(--app-radius-card); background: var(--color-surface); box-shadow: var(--shadow-ambient); }
+.portal-cases-table { width: 100%; min-width: 1120px; border-collapse: collapse; font-size: var(--app-font-table); }
+.portal-cases-table th { position: sticky; top: 0; z-index: 2; padding: 10px; border-bottom: 1px solid var(--color-table-grid); color: var(--text-soft); background: var(--color-table-head); font-size: var(--app-font-meta); font-weight: 700; text-align: left; text-transform: uppercase; letter-spacing: .06em; }
+.portal-cases-table th.portal-cases-table__header--center { text-align: center; }
+.portal-cases-table th button { display: inline-flex; align-items: center; justify-content: center; width: 100%; gap: 5px; color: inherit; font: inherit; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+.portal-cases-table td { padding: 9px 10px; border-bottom: 1px solid var(--color-table-grid); vertical-align: middle; }
+.portal-cases-table .portal-cases-table__leading { width: 42px; padding-right: 0; text-align: center; }
+.portal-cases-table__action { white-space: nowrap; }
+.portal-cases-table__identity { min-width: 155px; }
+.portal-cases-table__identity > span { display: block; white-space: nowrap; font-size: calc(var(--app-font-table) + 2px); }
+.portal-cases-table__period { width: 90px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portal-cases-table__description { width: 250px; max-width: 250px; }
+.portal-cases-table__description > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.portal-cases-table__date { width: 118px; max-width: 118px; }
+.portal-cases-table__empty { display: block; text-align: center; }
+.portal-cases-table__details > td { padding: 0; }
+.portal-read-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 22px; margin-top: 6px; padding: 2px 6px; border: 1px solid var(--color-warning-border); border-radius: 4px; background: var(--color-warning-surface); color: var(--text); font-size: var(--text-11); font-weight: 700; cursor: pointer; }
+.portal-read-badge--read { border-color: var(--color-success-border); background: var(--color-success-surface); }
+.portal-read-badge:focus-visible, .portal-cases-table tr[tabindex="0"]:focus-visible { outline: 2px solid var(--color-accent-fill); outline-offset: -2px; }
+.portal-status-cell { display: flex; min-height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.portal-status { display: inline-flex; width: fit-content; padding: 3px 7px; border: 1px solid var(--portal-status-border); border-radius: 5px; color: var(--portal-status-text); background: var(--portal-status-bg); font-size: calc(var(--app-font-meta) + 2px); white-space: nowrap; }
+.portal-status--success { --portal-status-bg: var(--color-success-surface); --portal-status-text: var(--text); --portal-status-border: var(--color-success-border); }
+.portal-status--warning { --portal-status-bg: var(--color-warning-surface); --portal-status-text: var(--text); --portal-status-border: var(--color-warning-border); }
+.portal-status--danger { --portal-status-bg: var(--color-danger-surface); --portal-status-text: var(--text); --portal-status-border: var(--color-danger-border); }
+.portal-status--neutral { --portal-status-bg: var(--color-surface-subtle); --portal-status-text: var(--text); --portal-status-border: var(--color-border-strong); }
+.portal-status-cell__secondary { color: var(--text); font-size: calc(var(--app-font-meta) + 2px); white-space: nowrap; }
+.portal-case-edit { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; gap: 6px; color: var(--text); font-size: var(--app-font-meta); cursor: pointer; }
+@media (max-width: 1120px) { .portal-cases-table .portal-cases-priority-low { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .portal-cases-table * {
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 110ms !important;
+  }
+}

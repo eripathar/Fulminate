@@ -1,0 +1,338 @@
+﻿@media (max-width: 56.25rem) {
+  .client-selection-page__panel-wrap,
+  .client-selection-page .glass-panel--large {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .client-selection-page .glass-panel--large {
+    flex: 1 1 auto;
+  }
+
+  .dashboard-summary,
+  .client-selection-page__header,
+  .client-inline-credentials__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .client-row-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .client-row-card__status {
+    margin-left: 4rem;
+  }
+
+  .client-row-card__actions {
+    margin-left: 4rem;
+  }
+}
+
+@media (max-width: 45rem) {
+  .client-selection-page {
+    overflow: auto;
+    width: calc(100% + 1rem);
+    margin-inline: -0.5rem;
+    padding: 0;
+  }
+
+  .client-selection-page__panel-wrap,
+  .client-selection-page .glass-panel--large {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .client-selection-page .glass-panel--large { padding-inline: 0.75rem; }
+  .client-selection-page__header {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .client-selection-page__header > div:first-child {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .client-selection-page__header-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  .client-selection-page__header-actions .pill-button {
+    justify-content: center;
+    width: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .client-selection-page__header-actions .pill-button span {
+    display: none;
+  }
+
+  .client-row-card {
+    display: grid;
+    grid-template-columns: 2.55rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.68rem;
+  }
+
+  .client-row-card__body { align-self: center; }
+
+  .client-row-card__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .client-row-card__actions {
+    grid-column: 1 / -1;
+    justify-self: end;
+    align-self: end;
+    gap: 0.28rem;
+    margin-left: 0;
+    padding-top: 0.12rem;
+  }
+}
+
+#filing-status-mobile-heading,
+#filing-status-mobile-actions {
+  display: none;
+}
+
+.filing-morph__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--size-14);
+}
+
+.filing-morph__heading .client-selection-page__title {
+  display: block;
+}
+
+@media (max-width: 40rem) {
+  .app-shell--filing-status {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .app-shell--filing-status .landing-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-2);
+    padding: var(--size-4) var(--space-4);
+    transition: transform 160ms ease;
+  }
+
+  .app-shell--filing-status .landing-topbar[data-scroll-hidden="true"]:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+
+  .app-shell--filing-status .landing-topbar__brand {
+    font-size: var(--text-12);
+    padding-inline-start: var(--control-height-large);
+  }
+
+  .app-shell--filing-status .landing-topbar__actions {
+    grid-area: 1 / 2 / 3 / 3;
+    gap: 0;
+  }
+
+  .app-shell--filing-status .landing-topbar__actions .icon-button,
+  .app-shell--filing-status .filing-morph__back {
+    min-width: var(--control-height-large);
+    min-height: var(--control-height-large);
+  }
+
+  #filing-status-mobile-heading,
+  #filing-status-mobile-actions {
+    display: contents;
+  }
+
+  .app-shell--filing-status .filing-morph__heading {
+    gap: 0;
+    min-width: 0;
+  }
+
+  .app-shell--filing-status .filing-morph__heading .client-selection-page__title {
+    font-size: var(--text-16);
+    line-height: 1.15;
+  }
+
+  .app-shell--filing-status .filing-morph__back {
+    justify-content: center;
+    padding: 0;
+    border: 0;
+  }
+
+  .app-shell--filing-status .filing-morph__back span,
+  .app-shell--filing-status .client-selection-page__header,
+  .app-shell--filing-status .client-list-toolbar > .section-label-row__line {
+    display: none;
+  }
+
+  .app-shell--filing-status .landing-main {
+    padding: var(--size-4) var(--space-4) var(--space-2);
+    overflow: visible;
+  }
+
+  .app-shell--filing-status .landing-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+
+  .app-shell--filing-status .client-selection-page--filing-status {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .app-shell--filing-status .client-selection-page__panel-wrap,
+  :root[data-theme] .app-shell--filing-status .client-selection-page .glass-panel--large {
+    height: auto;
+    max-height: none;
+  }
+
+  :root[data-theme] .app-shell--filing-status .client-selection-page .glass-panel--large {
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  :root[data-theme] .app-shell--filing-status .client-selection-page .glass-panel--large::after,
+  .app-shell--filing-status .glass-panel__shine {
+    display: none;
+  }
+
+  .app-shell--filing-status .client-list {
+    flex: none;
+    overflow: visible;
+  }
+
+  .client-selection-page--filing-status .filing-morph__selection {
+    gap: var(--size-6);
+  }
+
+  .client-selection-page--filing-status .client-list-toolbar {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-bottom: var(--size-6);
+  }
+
+  .client-selection-page--filing-status .client-list-toolbar .client-segment-picker {
+    position: static;
+    order: 0;
+    min-width: 0;
+  }
+
+  .client-selection-page--filing-status .client-list-toolbar .client-segment-picker__popover {
+    top: calc(var(--control-height-large) + var(--size-4));
+    max-width: 100%;
+  }
+
+  .client-selection-page--filing-status .client-list-toolbar__sort,
+  .client-selection-page--filing-status .client-list-toolbar .client-segment-picker__trigger {
+    min-height: var(--control-height-large);
+    min-width: var(--control-height-large);
+  }
+
+  .client-selection-page--filing-status .client-list-toolbar .client-segment-picker__trigger--search {
+    width: 100%;
+  }
+
+  .client-selection-page--filing-status .client-row-card__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .client-selection-page--filing-status .client-row-card__body {
+    gap: var(--size-4);
+    line-height: 1.2;
+  }
+
+  .client-selection-page--filing-status .client-selection-page__toolbar > .search-field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .client-selection-page--filing-status .filing-morph__toolbar-extra,
+  .client-selection-page--filing-status .filing-morph__risk {
+    gap: var(--size-4);
+  }
+
+  .client-selection-page--filing-status .filing-morph__toolbar-extra {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .client-selection-page--filing-status .filing-morph__period {
+    min-width: 0;
+  }
+
+  .client-selection-page--filing-status .filing-morph__period button {
+    flex: 0 0 var(--control-height-large);
+  }
+
+  .client-selection-page--filing-status .filing-morph__period strong {
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .client-selection-page--filing-status .filing-morph__risk {
+    padding-inline: var(--size-4);
+  }
+
+  .client-selection-page--filing-status .filing-morph__check {
+    min-width: var(--control-height-large);
+    padding-inline: var(--size-6);
+    border: 0;
+  }
+
+  .client-selection-page--filing-status .filing-morph__chip > span {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 var(--size-4);
+    align-items: center;
+    line-height: 1.2;
+  }
+
+  .filing-morph__chip .filing-morph__field-label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) and (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .app-shell--filing-status .landing-topbar {
+    transition: none;
+  }
+}
+
+@media (max-height: 500px) {
+  .client-selection-page--filing-status {
+    align-items: flex-start;
+    overflow: auto;
+  }
+
+  .client-selection-page--filing-status .client-selection-page__panel-wrap,
+  :root[data-theme] .client-selection-page--filing-status .glass-panel--large {
+    height: auto;
+    max-height: none;
+  }
+
+  .client-selection-page--filing-status .client-list {
+    flex: none;
+  }
+}
+

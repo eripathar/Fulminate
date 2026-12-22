@@ -1,0 +1,143 @@
+.income-tax-dashboard-page {
+  position: relative;
+  width: 100%;
+}
+
+.income-tax-portal-panel {
+  min-width: 0;
+}
+
+.income-tax-basic-dump-list {
+  gap: 0.55rem;
+}
+
+.income-tax-check-row {
+  justify-content: flex-start;
+  min-height: 2.7rem;
+  text-align: left;
+}
+
+.income-tax-check-row__label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.income-tax-check-row__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 198, 55, 0.56);
+  border-radius: var(--app-radius-control);
+  color: var(--gold);
+  background: rgba(255, 198, 55, 0.04);
+}
+
+.income-tax-check-row__box svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  stroke-width: 4;
+}
+
+.income-tax-run-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.income-tax-run-action svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--gold);
+}
+
+.income-tax-run-card__status {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.income-tax-run-card__status {
+  min-height: 1.1rem;
+  margin-top: 0.72rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.income-tax-transition-selector {
+  position: fixed;
+  right: 1rem;
+  bottom: 3.25rem;
+  z-index: 25;
+  width: 14.5rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 198, 55, 0.16);
+  border-radius: var(--app-radius-card);
+  background: rgba(10, 13, 20, 0.9);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.income-tax-transition-selector__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.income-tax-transition-selector__title,
+.income-tax-transition-selector__desc {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.income-tax-transition-selector__move-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid rgba(255, 198, 55, 0.16);
+  border-radius: 999px;
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: move;
+}
+
+.income-tax-transition-selector__move-handle svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.income-tax-transition-selector__buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+  margin: 0.55rem 0;
+}
+
+.income-tax-transition-selector__button {
+  min-height: 1.65rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--app-radius-control);
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.income-tax-transition-selector__button:hover,
+.income-tax-transition-selector__button--active {
+  color: #1a1f29;
+  border-color: rgba(255, 198, 55, 0.7);
+  background: var(--gold-strong);
+}

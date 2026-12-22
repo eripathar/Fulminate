@@ -1,0 +1,84 @@
+name: Release - Publish Existing Artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Attach one verified package group or publish the completed draft
+        required: true
+        type: choice
+        default: attach
+        options:
+          - attach
+          - finalize
+      packaging_run_id:
+        description: Successful packaging run ID (required for attach)
+        type: string
+      release_tag:
+        description: Existing Git tag at the packaging commit
+        required: true
+        type: string
+      package:
+        description: Package type from that run (attach only)
+        type: choice
+        options:
+          - reco-plugin
+          - reco-desktop
+          - full
+          - setup
+      highlights:
+        description: Reviewed user-facing changes for What's new (required for finalize)
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish-existing-packaging-artifact
+  queue: max
+
+jobs:
+  publish:
+    if: github.repository == 'eripathar/Fulminate' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: github-release
+    permissions:
+      actions: read
+      contents: write
+    env:
+      CONFIRMED_PUBLIC_REPOSITORY: ${{ vars.FULMINATE_PUBLIC_REPOSITORY }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      PACKAGING_RUN_ID: ${{ inputs.packaging_run_id }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      PACKAGE_KIND: ${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Select artifacts from the successful packaging run
+        if: inputs.operation == 'attach'
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/release/publish_packaging_artifacts.py select
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.operation == 'attach'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.packaging_run_id }}
+          artifact-ids: ${{ steps.select.outputs.artifact_ids }}
+          merge-multiple: true
+          skip-decompress: ${{ steps.select.outputs.skip_decompress == 'true' }}
+          digest-mismatch: error
+          path: ${{ runner.temp }}/release-artifacts
+      - name: Verify package checksums and attach the assets to a draft
+        if: inputs.operation == 'attach'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/release/publish_packaging_artifacts.py publish
+      - name: Verify the complete release and publish its description
+        if: inputs.operation == 'finalize'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_HIGHLIGHTS: ${{ inputs.highlights }}
+        run: python3 -I scripts/release/publish_packaging_artifacts.py finalize

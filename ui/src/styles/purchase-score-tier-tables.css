@@ -1,0 +1,339 @@
+﻿.purchase-advanced-card {
+  overflow: hidden;
+}
+
+.purchase-tier-table,
+.purchase-score-table {
+  display: grid;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+
+.purchase-tier-table__row,
+.purchase-score-table__row {
+  display: grid;
+}
+
+.purchase-tier-table__row {
+  grid-template-columns: minmax(9rem, 1fr) minmax(10rem, 1.15fr) repeat(3, minmax(8.2rem, 0.82fr));
+}
+
+.purchase-score-table__row {
+  grid-template-columns: minmax(0, 1.45fr) 4.75rem minmax(0, 1.45fr) 4.75rem minmax(10rem, 1.05fr);
+}
+
+.purchase-tier-table__row--head,
+.purchase-score-table__row--head {
+  background: var(--color-table-head);
+}
+
+.purchase-modal--advanced .purchase-tier-table__row--head .purchase-tier-table__cell {
+  justify-content: center;
+  text-align: center;
+}
+
+.purchase-tier-table__cell,
+.purchase-score-table__cell {
+  min-height: var(--control-height-standard);
+  display: flex;
+  align-items: center;
+  padding: 0.42rem 0.52rem;
+  border-right: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+.purchase-tier-table__cell:nth-child(5),
+.purchase-score-table__cell:nth-child(5) {
+  white-space: nowrap;
+}
+
+.purchase-tier-table__cell--center,
+.purchase-score-table__cell--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.purchase-tier-table__cell .purchase-field__input-shell--inline-table {
+  width: min(100%, 6.6rem);
+  max-width: 6.6rem;
+}
+
+.purchase-tier-table__cell .purchase-field__input-shell--inline-table input {
+  min-height: 1.95rem;
+  padding-top: 0.28rem;
+  padding-bottom: 0.28rem;
+  padding-left: 2rem;
+  padding-right: 1.65rem;
+  font-size: 0.74rem;
+}
+
+.purchase-tier-table__row:last-child .purchase-tier-table__cell,
+.purchase-score-table__row:last-child .purchase-score-table__cell {
+  border-bottom: none;
+}
+
+.purchase-tier-table__cell:last-child,
+.purchase-score-table__cell:last-child {
+  border-right: none;
+}
+
+.purchase-tier-table__row--head .purchase-tier-table__cell,
+.purchase-score-table__row--head .purchase-score-table__cell {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.purchase-tier-table__cell--label,
+.purchase-score-table__cell--weight {
+  font-weight: 600;
+}
+
+.purchase-score-table__cell--weight {
+  justify-content: center;
+}
+
+.purchase-score-table__muted {
+  opacity: 0;
+}
+
+.purchase-score-weights-modal__body {
+  display: grid;
+  gap: 8px;
+}
+
+.purchase-score-weights-modal {
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+}
+
+.purchase-score-weights-modal__table {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: center;
+  gap: 6px;
+}
+
+.purchase-score-weights-modal__column {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface-subtle);
+  box-shadow: none;
+}
+
+.purchase-score-weights-modal__section {
+  --score-weight-accent: var(--color-accent-text);
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: var(--color-surface-raised);
+}
+
+.purchase-score-weights-modal__section-title {
+  margin: 0 0 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--score-weight-accent);
+}
+
+.purchase-score-weights-modal__import-boost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 36px;
+  color: var(--score-weight-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.purchase-score-weights-modal__import-boost > span:last-child {
+  min-width: 64px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+  text-align: center;
+}
+
+.purchase-score-weights-modal__item {
+  --score-weight-tier-surface: var(--color-accent-subtle);
+  --score-weight-tier-text: var(--score-weight-accent);
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: 10ch max-content;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.purchase-score-weights-modal__item + .purchase-score-weights-modal__item {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.purchase-score-weights-modal__item-weight {
+  min-width: 64px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--score-weight-tier-surface);
+  color: var(--score-weight-tier-text);
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.purchase-tier-footnote {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+  padding: 0.48rem 0.6rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-subtle);
+  color: var(--text-soft);
+  font-size: 0.72rem;
+}
+
+.purchase-tier-footnote__input {
+  width: min(100%, 8rem);
+}
+
+.purchase-tier-footnote__divider {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--color-border-subtle);
+  margin-inline: 0.15rem;
+}
+
+.purchase-tier-footnote__input input {
+  width: 100%;
+  border-radius: 0.45rem;
+  min-height: 1.72rem;
+  border: 1px solid var(--color-control-border);
+  background: var(--color-control-bg);
+  color: var(--text);
+  padding: 0.24rem 0.5rem;
+}
+
+/* ── Tier dot ── */
+.ui-tier-dot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.ui-tier-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Same hue families as the Excel export pastels, but saturated enough to show on dark bg */
+.ui-tier-dot[data-tier="Exact"]    { background: var(--color-success-text); }
+.ui-tier-dot[data-tier="Strong"]   { background: var(--color-info-text); }
+.ui-tier-dot[data-tier="Probable"] { background: var(--color-warning-text); }
+.ui-tier-dot[data-tier="Mismatch"] { background: var(--color-danger-text); }
+
+/* ── Step label (1st Pass / 2nd Pass in header cell) ── */
+.purchase-tier-table__cell--step-label {
+  color: var(--color-accent-text);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── Method chips (Invoice No. row) ── */
+.method-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--color-surface-subtle);
+  border: 1px dashed var(--color-border-strong);
+  color: var(--text-soft);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.method-chip--muted {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: var(--color-border);
+}
+
+.purchase-score-weights-modal__item[data-tier="Exact"] {
+  --score-weight-tier-surface: var(--color-success-surface);
+  --score-weight-tier-text: var(--color-success-text);
+}
+
+.purchase-score-weights-modal__item[data-tier="Strong"] {
+  --score-weight-tier-surface: var(--color-info-surface);
+  --score-weight-tier-text: var(--color-info-text);
+}
+
+.purchase-score-weights-modal__item[data-tier="Probable"] {
+  --score-weight-tier-surface: var(--color-warning-surface);
+  --score-weight-tier-text: var(--color-warning-text);
+}
+
+/* ── Muted text cell (Beyond / -) ── */
+.ui-text-cell--muted {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+/* ── Pass 2 section header ── */
+.purchase-pass2-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.purchase-pass2-head__title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ── Footnote text elements ── */
+.purchase-tier-footnote__label {
+  color: var(--text-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.purchase-tier-footnote__note {
+  color: var(--text-soft);
+  font-size: 0.78rem;
+}
+
+.purchase-tier-footnote__emphasis {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.purchase-tier-action-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+

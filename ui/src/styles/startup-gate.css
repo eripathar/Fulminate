@@ -1,0 +1,200 @@
+.startup-gate {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(250, 189, 0, 0.09), transparent 22%),
+    radial-gradient(circle at 18% 24%, rgba(110, 132, 163, 0.06), transparent 24%),
+    linear-gradient(180deg, rgba(16, 20, 26, 0.98), #0a0d14 74%);
+}
+
+.startup-gate__atmosphere,
+.startup-gate__pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.startup-gate__atmosphere {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(184, 134, 11, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 20% 30%, rgba(64, 115, 158, 0.06) 0%, transparent 38%);
+  filter: blur(84px);
+}
+
+.startup-gate__pulse {
+  margin: auto;
+  width: min(52vw, 30rem);
+  height: min(52vw, 30rem);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 198, 55, 0.14) 0%, rgba(255, 198, 55, 0.03) 48%, transparent 72%);
+  opacity: 0.42;
+  animation: startup-gate-pulse 8s ease-in-out infinite;
+}
+
+.startup-gate__panel {
+  position: relative;
+  z-index: 1;
+  width: min(32rem, 100%);
+  padding: 2rem 1.75rem;
+  border: 1px solid rgba(255, 198, 55, 0.14);
+  border-radius: 1.5rem;
+  background: rgba(19, 24, 32, 0.8);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.startup-gate__brand {
+  color: var(--gold);
+  font-family: var(--font-family-title);
+  font-size: clamp(1.5rem, 1.35rem + 0.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.startup-gate__eyebrow {
+  margin: 1rem 0 0;
+  color: rgba(181, 200, 223, 0.7);
+  font-family: var(--font-family-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.startup-gate__title {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-family-title);
+  font-size: clamp(1.55rem, 1.4rem + 0.7vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.startup-gate__message {
+  margin: 0.9rem 0 0;
+  color: rgba(223, 226, 235, 0.84);
+  line-height: 1.65;
+}
+
+.startup-gate__progress {
+  position: relative;
+  margin-top: 1.4rem;
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.startup-gate__progress-bar {
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--gold-strong), transparent);
+  animation: startup-gate-sweep 1.25s ease-in-out infinite;
+}
+
+.startup-gate__details {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.startup-gate__detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  color: rgba(223, 226, 235, 0.72);
+  font-size: 0.9rem;
+}
+
+.startup-gate__detail-row code {
+  max-width: 65%;
+  overflow-wrap: anywhere;
+  color: rgba(255, 216, 123, 0.94);
+  font-family: var(--font-family-ui);
+  font-size: 0.82rem;
+}
+
+.startup-gate__detail-row--stacked {
+  display: block;
+}
+
+.startup-gate__detail-row--stacked code {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.35rem;
+}
+
+.startup-gate__actions {
+  display: flex;
+  margin-top: 1.25rem;
+}
+
+.startup-gate__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.startup-gate__button:hover {
+  transform: translateY(-1px);
+}
+
+.startup-gate__button--primary {
+  background: rgba(255, 198, 55, 0.94);
+  color: #302100;
+  box-shadow: 0 0 24px rgba(250, 189, 0, 0.18);
+}
+
+@keyframes startup-gate-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.52;
+  }
+}
+
+@keyframes startup-gate-sweep {
+  from {
+    transform: translateX(-125%);
+  }
+  to {
+    transform: translateX(315%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .startup-gate {
+    padding: 1rem;
+  }
+
+  .startup-gate__panel {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .startup-gate__detail-row {
+    display: block;
+  }
+
+  .startup-gate__detail-row code {
+    display: block;
+    max-width: 100%;
+    margin-top: 0.25rem;
+  }
+}

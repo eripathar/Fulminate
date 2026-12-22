@@ -1,0 +1,237 @@
+.modal-entrance {
+  position: relative;
+}
+
+.modal-entrance__content {
+  position: relative;
+  z-index: 1;
+}
+
+.modal-entrance--enabled {
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  scrollbar-width: none;
+  animation:
+    modal-entrance-background var(--modal-entrance-duration) ease-out forwards,
+    modal-entrance-enable-scrolling calc(var(--modal-entrance-duration) * 2) step-end forwards;
+}
+
+.modal-entrance--enabled::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-entrance--enabled.modal-entrance--frameless {
+  overflow: visible;
+  animation: none;
+}
+
+.modal-entrance--enabled .glass-panel__shine {
+  display: none;
+}
+
+.modal-entrance--enabled .modal-entrance__content {
+  opacity: 0;
+  animation:
+    modal-entrance-content-opacity 100ms ease-out var(--modal-content-reveal-delay) forwards,
+    modal-entrance-content-shimmer calc(var(--modal-entrance-duration) * 1.5) cubic-bezier(0.16, 1, 0.3, 1) var(--modal-content-reveal-delay) forwards;
+  -webkit-mask-image: linear-gradient(110deg, #000 0%, #000 33%, rgba(0, 0, 0, 0.1) 50%, transparent 66%);
+  -webkit-mask-position: 100% 0;
+  -webkit-mask-size: 300% 100%;
+  mask-image: linear-gradient(110deg, #000 0%, #000 33%, rgba(0, 0, 0, 0.1) 50%, transparent 66%);
+  mask-position: 100% 0;
+  mask-size: 300% 100%;
+}
+
+.modal-entrance--enabled.modal-entrance--frameless .modal-entrance__content {
+  opacity: 0;
+  animation: modal-entrance-content-reveal 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform: translateY(8px);
+}
+
+.modal-entrance__edges,
+.modal-entrance__edges::before,
+.modal-entrance__edges::after {
+  border-color: var(--color-accent-fill);
+  border-radius: 2px;
+  box-sizing: border-box;
+  pointer-events: none;
+  position: absolute;
+}
+
+.modal-entrance__edges {
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.modal-entrance__edges::before,
+.modal-entrance__edges::after {
+  content: "";
+}
+
+.modal-entrance__edges::before {
+  border-bottom: 1px solid;
+  border-top: 1px solid;
+  bottom: 0;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 0;
+  animation: modal-entrance-draw-horizontal var(--modal-entrance-duration) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-entrance__edges::after {
+  border-left: 1px solid;
+  border-right: 1px solid;
+  height: 0;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: modal-entrance-draw-vertical var(--modal-entrance-duration) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-entrance__corner {
+  border-color: var(--color-accent-fill);
+  border-radius: 0;
+  height: 10px;
+  pointer-events: none;
+  position: absolute;
+  width: 10px;
+  z-index: 3;
+  animation: modal-entrance-corner-settle var(--modal-entrance-duration) ease-out forwards;
+}
+
+.modal-entrance__corner--top-left { border-left: 2px solid; border-top: 2px solid; left: -1px; top: -1px; }
+.modal-entrance__corner--top-right { border-right: 2px solid; border-top: 2px solid; right: -1px; top: -1px; }
+.modal-entrance__corner--bottom-left { border-bottom: 2px solid; border-left: 2px solid; bottom: -1px; left: -1px; }
+.modal-entrance__corner--bottom-right { border-bottom: 2px solid; border-right: 2px solid; bottom: -1px; right: -1px; }
+
+.modal-entrance__pulse {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+}
+
+.modal-entrance__pulse-edge {
+  background-color: var(--color-accent-fill);
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.modal-entrance__pulse-edge--right {
+  background: linear-gradient(to bottom, transparent var(--modal-pulse-tail-start), var(--color-accent-fill) 95%, var(--color-text-primary));
+  height: 100%;
+  right: 0;
+  top: 0;
+  width: var(--modal-pulse-thickness);
+  animation: modal-entrance-pulse-right var(--modal-pulse-edge-duration) linear var(--modal-pulse-delay) forwards;
+}
+
+.modal-entrance__pulse-edge--bottom {
+  background: linear-gradient(to left, transparent var(--modal-pulse-tail-start), var(--color-accent-fill) 95%, var(--color-text-primary));
+  bottom: 0;
+  height: var(--modal-pulse-thickness);
+  right: 0;
+  width: 100%;
+  animation: modal-entrance-pulse-bottom var(--modal-pulse-edge-duration) linear var(--modal-pulse-bottom-delay) forwards;
+}
+
+.modal-entrance__pulse-edge--left {
+  background: linear-gradient(to top, transparent var(--modal-pulse-tail-start), var(--color-accent-fill) 95%, var(--color-text-primary));
+  bottom: 0;
+  height: 100%;
+  left: 0;
+  width: var(--modal-pulse-thickness);
+  animation: modal-entrance-pulse-left var(--modal-pulse-edge-duration) linear var(--modal-pulse-left-delay) forwards;
+}
+
+.modal-entrance__pulse-edge--top {
+  background: linear-gradient(to right, transparent var(--modal-pulse-tail-start), var(--color-accent-fill) 95%, var(--color-text-primary));
+  height: var(--modal-pulse-thickness);
+  left: 0;
+  top: 0;
+  width: 100%;
+  animation: modal-entrance-pulse-top var(--modal-pulse-edge-duration) linear var(--modal-pulse-top-delay) forwards;
+}
+
+.modal-entrance--closing {
+  animation: modal-entrance-exit var(--modal-exit-fade-duration) ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes modal-entrance-background {
+  0%, 40% { background: color-mix(in srgb, var(--color-surface-overlay) 35%, transparent); box-shadow: none; }
+  60% { background: color-mix(in srgb, var(--color-surface-overlay) 70%, transparent); box-shadow: var(--shadow-raised); }
+  100% { background: var(--color-surface-overlay); box-shadow: var(--shadow-modal); }
+}
+
+@keyframes modal-entrance-draw-horizontal {
+  0% { border-color: transparent; width: 0; }
+  10% { border-color: var(--color-accent-fill); }
+  45% { border-color: var(--color-accent-fill); width: 100%; }
+  100% { border-color: var(--color-border); width: 100%; }
+}
+
+@keyframes modal-entrance-draw-vertical {
+  0% { border-color: transparent; height: 0; }
+  10% { border-color: var(--color-accent-fill); }
+  45% { border-color: var(--color-accent-fill); height: 100%; }
+  100% { border-color: var(--color-border); height: 100%; }
+}
+
+@keyframes modal-entrance-corner-settle {
+  0%, 80% { border-color: var(--color-accent-fill); filter: drop-shadow(0 0 4px var(--color-accent-fill)); }
+  100% { border-color: var(--color-border); filter: none; }
+}
+
+@keyframes modal-entrance-pulse-right {
+  0% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateY(-100%); }
+  100% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateY(100%); }
+}
+
+@keyframes modal-entrance-pulse-bottom {
+  0% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateX(100%); }
+  100% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateX(-100%); }
+}
+
+@keyframes modal-entrance-pulse-left {
+  0% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateY(100%); }
+  100% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateY(-100%); }
+}
+
+@keyframes modal-entrance-pulse-top {
+  0% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateX(-100%); }
+  100% { filter: drop-shadow(0 0 6px var(--color-accent-fill)); opacity: 1; transform: translateX(100%); }
+}
+
+@keyframes modal-entrance-content-opacity { to { opacity: 1; } }
+@keyframes modal-entrance-content-reveal { to { opacity: 1; transform: translateY(0); } }
+@keyframes modal-entrance-content-shimmer {
+  0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  99.9% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  100% { -webkit-mask-image: none; mask-image: none; }
+}
+@keyframes modal-entrance-exit { to { opacity: 0; } }
+@keyframes modal-entrance-enable-scrolling {
+  0%, 99.9% { overflow: hidden; }
+  100% { overflow: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .modal-entrance--enabled.modal-entrance--frameless .modal-entrance__content {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  :root[data-respect-system-motion="true"] .modal-entrance--enabled.modal-entrance--frameless.modal-entrance--closing {
+    animation: none;
+  }
+}

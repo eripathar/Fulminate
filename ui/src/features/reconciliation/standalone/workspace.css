@@ -1,0 +1,19 @@
+.local-workspace { padding: var(--size-12); }
+.local-workspace .workspace-page-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--size-12);
+}
+@media (max-width: 360px) {
+  .local-workspace .workspace-page-header { grid-template-columns: minmax(0, 1fr); }
+  .local-workspace .workspace-topbar__period-slot { justify-self: end; }
+}
+.local-workspace .workspace-page-header__label { margin: 0; }
+.local-source-tab span {
+  padding-block: var(--size-8);
+  color: var(--color-accent-text);
+  border-bottom: 2px solid var(--color-accent-fill);
+  text-align: center;
+  font-weight: 700;
+}

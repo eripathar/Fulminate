@@ -1,0 +1,50 @@
+name: Reco - Desktop Setup
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.13.2'
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '26'
+      - name: Build Reco Setup
+        shell: pwsh
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/fulminate-reco-cargo
+        run: |
+          python -B devscripts/check_build_version.py --root .
+          if ($LASTEXITCODE -ne 0) { throw 'Release version check failed.' }
+          $catalog = Get-Content Application/modules/catalog.json -Raw | ConvertFrom-Json
+          $selected = @($catalog.modules | Where-Object public_selected | ForEach-Object id)
+          if (-not $selected.Count) { throw 'No selected public modules.' }
+          python -B -E devscripts/release_preflight.py --root . ('--modules=' + ($selected -join ','))
+          if ($LASTEXITCODE -ne 0) { throw 'Public release source preflight failed.' }
+          $version = (Get-Content ui/package.json -Raw | ConvertFrom-Json).version
+          $output = Join-Path $env:RUNNER_TEMP 'fulminate-reco-setup'
+          ./packages/standalone-reco/build.ps1 -OutputRoot $output
+          $zip = Join-Path $output "fulminate-reco-setup-win-x64-v$(($version -replace '-alpha\.(\d+)$', 'a$1'))-prealpha.zip"
+          $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw).Trim() -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ine $expected) {
+            throw 'Reco Setup ZIP checksum mismatch.'
+          }
+          if (git status --porcelain --untracked-files=no) { throw 'Tracked source files changed during the Reco Setup build.' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fulminate-reco-setup
+          path: |
+            ${{ runner.temp }}/fulminate-reco-setup/*.zip
+            ${{ runner.temp }}/fulminate-reco-setup/*.zip.sha256
+          if-no-files-found: error
+          compression-level: 0

@@ -1,0 +1,127 @@
+/* Tight editorial-glass bento treatment for Client Profile Beta only. */
+.client-modal--profile.glass-panel { width: min(100%, 44.875rem); height: min(90dvh, 40.625rem); padding: 0; color: #e2e6ee; background: rgba(16, 21, 28, 0.96); border: 1px solid rgba(250, 189, 0, 0.18); border-radius: 1rem; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 225, 109, 0.22); backdrop-filter: blur(24px); }
+.client-modal--profile .client-modal__header { align-items: center; min-height: 2.75rem; margin: 0; padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(52, 48, 38, 0.65); background: rgba(17, 22, 29, 0.78); }
+.client-modal--profile .client-modal__eyebrow { color: #b5c8df; font-size: 10px; letter-spacing: 0.14em; }
+.client-modal--profile .client-profile__beta, .client-modal--profile .client-profile__badge { color: #ffc637; border-color: rgba(255, 198, 55, 0.3); background: rgba(255, 198, 55, 0.1); }
+.client-modal--profile .icon-button, .client-modal--profile .client-profile__action, .client-modal--profile .client-profile__expand { color: #9aa6b8; }
+.client-modal--profile .icon-button:hover, .client-modal--profile .client-profile__action:hover { color: #ffc637; background: rgba(255, 198, 55, 0.08); }
+.client-modal--profile .client-profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: min-content; gap: 0.75rem; padding: 1rem; background: rgba(7, 10, 14, 0.5); }
+.client-modal--profile .client-profile__identity, .client-modal--profile .client-profile__footer { grid-column: 1 / -1; }
+.client-modal--profile .client-profile__identity { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; margin: -1rem -1rem 0; padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(52, 48, 38, 0.65); background: rgba(17, 22, 29, 0.78); }
+.client-modal--profile .client-profile__identity-main { min-width: 0; }
+.client-modal--profile .client-profile__identity h2 { color: #e2e6ee; font-size: 19px; font-family: var(--font-family-title); text-transform: uppercase; }
+.client-modal--profile .client-profile__identity p { color: #9ba3af; font-size: 11px; }
+.client-modal--profile .client-profile__gstin { color: #b5c8df; font-size: 11px; }
+.client-modal--profile .client-profile__section { display: flex; flex-direction: column; min-height: 10.5rem; padding: 0.875rem; border: 1px solid rgba(250, 189, 0, 0.15); border-radius: 0.75rem; background: rgba(19, 25, 33, 0.85); }
+.client-modal--profile .client-profile__section:nth-of-type(4) { order: 1; }.client-modal--profile .client-profile__section:nth-of-type(3) { order: 2; }.client-modal--profile .client-profile__section:nth-of-type(2) { order: 3; }.client-modal--profile .client-profile__section:nth-of-type(5) { order: 4; }
+.client-modal--profile .client-profile__footer { order: 5; }
+.client-modal--profile.glass-panel,
+.client-modal--profile .client-profile__section { border-radius: 4px; }
+.client-modal--profile.glass-panel:has(.client-profile--empty) { height: auto; }
+.client-modal--profile:has(.client-profile--empty) > .modal-entrance__content { height: auto; max-height: 90dvh; }
+.client-modal--profile .client-profile--empty { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.client-modal--profile .client-profile--empty .client-profile__state--empty { gap: 0.75rem; padding: 1.5rem 1rem; border-bottom: 1px solid var(--color-border-subtle); }
+.client-modal--profile .client-profile--empty .client-profile__state--empty h2,
+.client-modal--profile .client-profile--empty .client-profile__state--empty p { margin: 0; }
+.client-modal--profile .client-profile--empty .client-profile__section { min-height: 0; order: 0; }
+.client-modal--profile .client-contact-person__empty { text-align: center; }
+.client-modal--profile .client-contact-person__empty .client-profile__placeholder { margin: 0; font-size: var(--text-13); }
+.client-modal--profile .client-contact-person__empty .client-profile__link { font-size: var(--text-13); }
+.client-modal--profile .client-profile__section h3 { display: flex; align-items: center; min-height: 1.4rem; margin-bottom: 0.65rem; padding-bottom: 0.55rem; border-bottom: 1px solid rgba(255, 255, 255, 0.06); color: #9aa6b8; font-size: 10px; letter-spacing: 0.08em; }
+.client-modal--profile .client-profile__section h3::before { width: 0.75rem; height: 0.75rem; margin-right: 0.45rem; border-radius: 50%; background: #ffc637; box-shadow: 0 0 10px rgba(255, 198, 55, 0.3); content: ""; }
+.client-modal--profile .client-profile__contact { padding: 0.4rem 0; }.client-modal--profile .client-profile__contact + .client-profile__contact { border-color: rgba(255, 255, 255, 0.06); }.client-modal--profile .client-profile__contact-name img { width: 2.25rem; height: 2.25rem; border: 1px solid rgba(255, 198, 55, 0.3); }.client-modal--profile .client-profile__contact-body > strong { color: #e2e6ee; font-size: 12px; }.client-modal--profile .client-profile__contact-value > span:first-child { color: #ffc637; font-size: 11px; }.client-modal--profile .client-profile__action, .client-modal--profile .client-profile__expand { width: 1.65rem; height: 1.65rem; }.client-modal--profile .client-profile__action:has(.client-profile__whatsapp-icon) { width: 1.65rem; padding: 0; background: transparent; }.client-modal--profile .client-profile__placeholder { margin: auto 0; color: #9ba3af; font-size: 11px; text-align: center; }
+.client-modal--profile .client-profile__contact-value--email > span:first-child { color: #b5c8df; }
+.client-modal--profile .client-profile__badge { font-size: 9px; text-transform: uppercase; }.client-modal--profile .client-profile__office { color: #e2e6ee; font-size: 12px; }.client-modal--profile .client-profile__jurisdiction-lines > span { color: #b5c8df; font-size: 11px; }.client-modal--profile .client-profile__jurisdiction-heading { justify-content: space-between; }
+.client-modal--profile .client-profile__business-details { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.4rem 0.75rem; }.client-modal--profile .client-profile__business-details dt { color: #9ba3af; font-size: 10px; text-transform: uppercase; }.client-modal--profile .client-profile__business-details dd { color: #e2e6ee; font-size: 11px; }
+.client-modal--profile .client-profile__footer { margin: 0.2rem -1rem -1rem; padding: 0.7rem 1.25rem; border-top: 1px solid rgba(52, 48, 38, 0.65); background: rgba(17, 22, 29, 0.9); color: #9aa6b8; font-size: 10px; }.client-modal--profile .client-profile__link { color: #ffc637; font-size: 10px; }
+@media (max-width: 48rem) { .client-modal--profile .client-profile { grid-template-columns: minmax(0, 1fr); }.client-modal--profile .client-profile__section { grid-column: 1; }.client-modal--profile .client-profile__identity { align-items: start; flex-direction: column; } }
+
+/* Light mode keeps the same bento geometry, but uses the shared warm-pearl
+   surfaces and the selected light-theme accent rather than the dark palette. */
+:root[data-theme="light"] .client-modal--profile.glass-panel {
+  color: var(--color-text-primary);
+  background: var(--color-surface-overlay);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-modal);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-modal__header,
+:root[data-theme="light"] .client-modal--profile .client-profile__identity,
+:root[data-theme="light"] .client-modal--profile .client-profile__footer {
+  background: var(--color-surface);
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-modal__eyebrow,
+:root[data-theme="light"] .client-modal--profile .client-profile__gstin,
+:root[data-theme="light"] .client-modal--profile .client-profile__jurisdiction-lines > span {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="light"] .client-modal--profile .icon-button,
+:root[data-theme="light"] .client-modal--profile .client-profile__action,
+:root[data-theme="light"] .client-modal--profile .client-profile__expand,
+:root[data-theme="light"] .client-modal--profile .client-profile__identity p,
+:root[data-theme="light"] .client-modal--profile .client-profile__section h3,
+:root[data-theme="light"] .client-modal--profile .client-profile__business-details dt,
+:root[data-theme="light"] .client-modal--profile .client-profile__footer,
+:root[data-theme="light"] .client-modal--profile .client-profile__placeholder {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="light"] .client-modal--profile .icon-button:hover,
+:root[data-theme="light"] .client-modal--profile .client-profile__action:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile {
+  background: var(--color-surface-subtle);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__identity h2,
+:root[data-theme="light"] .client-modal--profile .client-profile__contact-body > strong,
+:root[data-theme="light"] .client-modal--profile .client-profile__office,
+:root[data-theme="light"] .client-modal--profile .client-profile__business-details dd {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__section {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__section h3,
+:root[data-theme="light"] .client-modal--profile .client-profile__contact + .client-profile__contact {
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__section h3::before {
+  background: var(--color-accent-fill);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__beta,
+:root[data-theme="light"] .client-modal--profile .client-profile__badge {
+  color: var(--color-accent-text);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-subtle);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__contact-name img {
+  border-color: var(--color-border);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__contact-value > span:first-child,
+:root[data-theme="light"] .client-modal--profile .client-profile__link {
+  color: var(--color-accent-text);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__contact-value--email > span:first-child {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="light"] .client-modal--profile .client-profile__action:has(.client-profile__whatsapp-icon) {
+  color: var(--color-text-primary);
+  background: transparent;
+}

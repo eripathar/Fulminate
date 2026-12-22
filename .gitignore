@@ -1,0 +1,101 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+
+# Downloads (user data)
+/downloads/
+/Downloads/
+
+# Distribution artifacts
+build/*
+!build/setup-lite-portable/
+build/setup-lite-portable/*
+!build/setup-lite-portable/README-Setup-Lite-Portable.md
+!build/setup-lite-portable/StartFulminate.bat
+!build/setup-lite-portable/artifact_checks.py
+!build/setup-lite-portable/build.ps1
+!build/setup-lite-portable/runtime-setup/
+build/setup-lite-portable/runtime-setup/*
+!build/setup-lite-portable/runtime-setup/check_runtime.py
+!build/setup-lite-portable/runtime-setup/runtime-setup.ps1
+!build/setup-lite-portable/verify-packages.ps1
+!build/setup-lite-portable/verify_artifacts.py
+dist/
+windows/src-tauri/target/
+*.spec
+
+# Local generated outputs
+/outputs/
+
+# Node
+node_modules/
+
+# Editors / local tools
+.vscode/
+
+# Logs
+Logs/
+*.log
+
+# Local temp files
+.tmp/
+
+# App runtime data
+app_data/
+
+# Local app settings and databases
+app_settings.txt
+app_settings.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+
+*.7z
+
+/remote_access_policy.json
+
+# Generated TypeScript metadata
+ui/tsconfig.app.tsbuildinfo
+ui/tsconfig.node.tsbuildinfo
+ui/vite.config.js
+ui/vite.config.d.ts
+ui/build/optional-modules.d.ts
+ui/build/optional-modules.js
+
+ui/dist-remote/
+ui/dist-local/
+ui/dist-reco/
+packages/standalone-reco/desktop/gen/
+.fulminate-workspace.lock
+.fulminate-owner.json
+.fulminate-storage.json
+.owner-*.tmp
+
+# Reviewed public packaging scripts; keep generated build artifacts ignored.
+!/build/pre-alpha/
+/build/pre-alpha/*
+!/build/pre-alpha/README.md
+!/build/pre-alpha/StartFulminate.bat
+!/build/pre-alpha/build-support.ps1
+!/build/pre-alpha/build-tools.ps1
+!/build/pre-alpha/build.bat
+!/build/pre-alpha/build.ps1
+!/build/pre-alpha/license-validation.ps1
+!/build/pre-alpha/local-web-build.ps1
+!/build/pre-alpha/local-web-stage.ps1
+!/build/pre-alpha/microsoft-runtime-evidence.ps1
+!/build/pre-alpha/microsoft-runtime.ps1
+!/build/pre-alpha/module-build.ps1
+!/build/pre-alpha/module-staging.ps1
+!/build/pre-alpha/package-variant.ps1
+!/build/pre-alpha/public-build-workspace.ps1
+!/build/pre-alpha/public-ci-bootstrap.ps1
+!/build/pre-alpha/remote-ui-build.ps1
+!/build/pre-alpha/shipping-policy.ps1
+!/build/pre-alpha/stage-verification.ps1
+!/build/pre-alpha/stage-files.ps1
+!/build/pre-alpha/workspace-preflight.ps1

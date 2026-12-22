@@ -1,0 +1,73 @@
+/* Animation styles for the Upcoming instrument. */
+.tu-animation {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height-large);
+  aspect-ratio: 260 / 216;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--app-radius-control, 4px);
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tu-animation canvas { display: block; width: 88%; height: auto; aspect-ratio: 260 / 216; }
+.tu-animation:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.tu-hero:has(.tu-animation) {
+  --tu-spot-x: 82%;
+  --tu-spot-y: 42%;
+  --tu-announcement-impact: 0;
+  transition: border-color 220ms ease, box-shadow 260ms ease;
+}
+.tu-hero:has(.tu-animation)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--tu-spot-x) var(--tu-spot-y),
+    color-mix(in srgb, var(--color-accent-fill) 25%, transparent), transparent 66%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.tu-hero:has(.tu-animation[data-udukkai="false"]):has(:focus-visible)::before { opacity: .78; }
+.tu-hero:has(.tu-animation)::after {
+  content: "";
+  position: absolute;
+  inset: -40% -55%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 38%,
+    color-mix(in srgb, var(--color-accent-fill) 4%, transparent) 44%,
+    color-mix(in srgb, var(--color-accent-fill) 29%, transparent) 50%,
+    color-mix(in srgb, var(--color-accent-fill) 7%, transparent) 55%, transparent 62%);
+  opacity: 0;
+  transform: translateX(-90%);
+}
+.tu-hero:has(.tu-animation[data-udukkai="true"]) {
+  border-color: color-mix(in srgb, var(--color-accent-fill) 80%, var(--color-border-strong));
+  box-shadow: 0 5px 25px -10px color-mix(in srgb, var(--color-accent-fill) 25%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--color-accent-fill) 8%, transparent);
+}
+.tu-hero:has(.tu-animation[data-udukkai="true"])::before { opacity: calc(.35 + var(--tu-announcement-impact) * .35); transition: none; }
+.tu-hero:has(.tu-animation[data-udukkai="true"])::after { animation: tu-announcement-sheen 680ms cubic-bezier(.22,.75,.28,1) both; }
+@media (hover: hover) and (pointer: fine) {
+  .tu-hero:has(.tu-animation):hover {
+    border-color: color-mix(in srgb, var(--color-accent-fill) 70%, var(--color-border-strong));
+    box-shadow: 0 5px 25px -10px color-mix(in srgb, var(--color-accent-fill) 23%, transparent);
+  }
+  .tu-hero:has(.tu-animation[data-udukkai="false"]):hover::before { opacity: .78; }
+}
+@keyframes tu-announcement-sheen {
+  0% { transform: translateX(-86%); opacity: 0; }
+  20% { opacity: .82; }
+  100% { transform: translateX(86%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tu-hero:has(.tu-animation), .tu-hero:has(.tu-animation)::before, .tu-hero:has(.tu-animation)::after { transition: none; animation: none; }
+  .tu-hero:has(.tu-animation)::after { opacity: 0; }
+}

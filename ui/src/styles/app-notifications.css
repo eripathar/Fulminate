@@ -1,0 +1,279 @@
+.app-notification-stack {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: calc(var(--z-modal-backdrop) + 10);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.app-notification-toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding: 1rem 0.95rem 0.95rem 1rem;
+  border: 1px solid var(--app-notification-border, rgba(255, 198, 55, 0.26));
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(140deg, rgba(255, 197, 55, 0.12), rgba(255, 197, 55, 0.03) 24%, rgba(10, 18, 30, 0.84) 56%, rgba(8, 13, 22, 0.9) 100%);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 3px 0 0 var(--app-notification-inset, rgba(255, 198, 55, 0.82));
+  backdrop-filter: blur(24px) saturate(1.15);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  pointer-events: auto;
+  animation: app-notification-fade-in 160ms ease-out;
+}
+
+.app-notification-toast:has(.app-notification-toast__action) {
+  grid-template-columns: 1fr auto auto;
+}
+
+.app-notification-toast--leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.app-notification-toast__glow {
+  position: absolute;
+  top: -2rem;
+  left: -1.5rem;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 999rem;
+  background: radial-gradient(circle, rgba(255, 166, 60, 0.32) 0%, rgba(255, 166, 60, 0.08) 42%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.app-notification-toast__shine {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%);
+  pointer-events: none;
+}
+
+.app-notification-toast__content {
+  position: relative;
+  min-width: 0;
+}
+
+.app-notification-toast__eyebrow {
+  margin-bottom: 0.28rem;
+  color: rgba(255, 214, 128, 0.78);
+  font-family: var(--font-family-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-notification-toast__content p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: rgba(244, 232, 210, 0.96);
+  font-family: var(--font-family-title);
+  font-size: 0.99rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.app-notification-toast__shutdown-detail {
+  margin-top: var(--size-4);
+  color: rgba(244, 232, 210, 0.96);
+  font-size: var(--app-font-meta);
+}
+
+.app-notification-toast__close {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 0;
+  border-radius: var(--app-radius-control);
+  color: rgba(255, 214, 128, 0.74);
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.app-notification-toast__close:hover {
+  color: var(--color-danger-text);
+  background: var(--color-danger-surface);
+}
+
+.app-notification-toast__close:active {
+  transform: scale(0.96);
+}
+
+.app-notification-toast__action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--app-radius-control);
+  color: var(--app-notification-inset, var(--gold));
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.app-notification-toast__action:active {
+  transform: scale(0.96);
+}
+
+.app-notification-toast__action:hover,
+.app-notification-toast__action:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.app-notification-toast__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.app-notification-toast__action svg {
+  flex: 0 0 auto;
+}
+
+.app-notification-toast__action--label {
+  width: auto;
+  min-width: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--app-notification-border, rgba(255, 198, 55, 0.26));
+  color: var(--app-notification-inset, var(--gold));
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.app-notification-toast--connection-reconnecting {
+  --app-notification-border: var(--color-info-border);
+  --app-notification-inset: var(--color-info-text);
+}
+
+.app-notification-toast--connection-disconnected {
+  --app-notification-border: var(--color-danger-border);
+  --app-notification-inset: var(--color-danger-text);
+}
+
+.app-notification-toast--connection-connected {
+  --app-notification-border: var(--color-success-border);
+  --app-notification-inset: var(--color-success-text);
+}
+
+.app-notification-toast--error {
+  --app-notification-border: var(--color-danger-border);
+  --app-notification-inset: var(--color-danger-text);
+}
+
+.app-notification-toast--error .app-notification-toast__eyebrow {
+  color: var(--color-danger-text);
+}
+
+.app-notification-toast__spinner {
+  position: relative;
+  z-index: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.4rem;
+  border: 2px solid var(--color-info-border);
+  border-top-color: var(--color-info-text);
+  border-radius: 50%;
+  animation: app-notification-spin 800ms linear infinite;
+}
+
+.app-notification-toast__status-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  margin: 0.3rem;
+}
+
+.app-notification-toast__status-icon--success {
+  color: var(--color-success-text);
+}
+
+.app-notification-toast__retry {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-md);
+  color: var(--color-danger-text);
+  background: var(--color-danger-surface);
+}
+
+.app-notification-toast__retry:hover {
+  border-color: currentColor;
+}
+
+@keyframes app-notification-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes app-notification-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .app-notification-toast__spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 45rem) {
+  .app-notification-stack {
+    top: 0.85rem;
+    right: 0.85rem;
+    width: min(22rem, calc(100vw - 1.25rem));
+  }
+
+  .app-notification-toast {
+    padding: 0.9rem 0.85rem 0.82rem 0.9rem;
+  }
+
+  .app-notification-toast__content p {
+    font-size: 0.94rem;
+  }
+}
+
+.app-notification-toast--warning {
+  --app-notification-border: var(--color-warning-border);
+  --app-notification-inset: var(--color-warning-text);
+}
+
+.app-notification-toast--warning .app-notification-toast__eyebrow {
+  color: var(--color-warning-text);
+}

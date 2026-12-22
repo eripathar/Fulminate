@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>Fulminate</title>
+    <script src="/theme-bootstrap.js"></script>
+    <style>
+      :root,
+      :root[data-theme="dark"] {
+        --bg: #10141a;
+        --panel: rgba(19, 24, 32, 0.94);
+        --border: rgba(255, 198, 55, 0.14);
+        --gold: #ffc637;
+        --text: #dfe2eb;
+        --muted: rgba(208, 197, 175, 0.72);
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f6f1e7;
+        --panel: rgba(255, 252, 247, 0.94);
+        --border: rgba(120, 87, 0, 0.18);
+        --gold: #785700;
+        --text: #1d2633;
+        --muted: #58616d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 16%, rgba(250, 189, 0, 0.08), transparent 24%),
+          radial-gradient(circle at 18% 24%, rgba(110, 132, 163, 0.06), transparent 28%),
+          linear-gradient(180deg, rgba(16, 20, 26, 0.98), #0a0d14 74%);
+        color: var(--text);
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      }
+
+      :root[data-theme="light"] body {
+        background:
+          radial-gradient(circle at 50% 16%, rgba(217, 164, 0, 0.12), transparent 24%),
+          radial-gradient(circle at 18% 24%, rgba(94, 123, 151, 0.08), transparent 28%),
+          linear-gradient(180deg, rgba(246, 241, 231, 0.98), #efe5d2 74%);
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 26px 24px;
+        position: relative;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      img {
+        -webkit-user-drag: none;
+        user-drag: none;
+      }
+
+      .splash-card {
+        width: 100%;
+        height: 100%;
+      }
+
+      .splash-card[data-splash-loading] {
+        position: relative;
+      }
+
+      .splash-toolbar {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        display: inline-flex;
+        gap: 8px;
+        z-index: 2;
+      }
+
+      .splash-toolbar__button {
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 2px;
+        background: transparent;
+        color: rgba(230, 233, 239, 0.78);
+        cursor: pointer;
+        transition:
+          color 120ms ease,
+          background 120ms ease,
+          transform 120ms ease;
+      }
+
+      .splash-toolbar__button:hover {
+        color: rgba(245, 228, 171, 0.88);
+        background: rgba(255, 198, 55, 0.045);
+      }
+
+      .splash-toolbar__button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+        color: rgba(245, 228, 171, 0.95);
+        background: rgba(255, 198, 55, 0.08);
+      }
+
+      :root[data-theme="light"] .splash-toolbar__button {
+        color: #1d2633;
+      }
+
+      :root[data-theme="light"] .splash-toolbar__button:hover,
+      :root[data-theme="light"] .splash-toolbar__button:focus-visible {
+        color: #1d2633;
+        background: rgba(29, 38, 51, 0.1);
+      }
+
+      :root[data-theme="light"] .splash-toolbar__button:focus-visible {
+        outline: 2px solid #1d2633;
+        outline-offset: 2px;
+      }
+
+      .splash-toolbar__button:active {
+        transform: translateY(1px);
+      }
+
+      .splash-toolbar__button svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .splash-brand {
+        color: var(--gold);
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .splash-title {
+        margin: 20px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+      }
+
+      .splash-copy {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .splash-note {
+        margin: 12px 0 0;
+        color: color-mix(in srgb, var(--muted) 78%, transparent);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .splash-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .splash-action {
+        min-width: 112px;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.055);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+      }
+
+      .splash-action:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .splash-action--primary {
+        border-color: color-mix(in srgb, var(--gold) 42%, transparent);
+        background: color-mix(in srgb, var(--gold) 16%, transparent);
+        color: color-mix(in srgb, var(--gold) 78%, var(--text));
+      }
+
+      .splash-action--primary:hover {
+        background: color-mix(in srgb, var(--gold) 22%, transparent);
+        border-color: color-mix(in srgb, var(--gold) 58%, transparent);
+      }
+
+      .splash-action:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .splash-action:active {
+        transform: translateY(1px);
+      }
+
+      .splash-action:disabled {
+        cursor: wait;
+      }
+
+      :root[data-theme="light"] .splash-action {
+        border-color: rgba(29, 38, 51, 0.16);
+        background: rgba(29, 38, 51, 0.055);
+      }
+
+      .splash-progress {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 6px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .splash-progress::after {
+        content: "";
+        display: block;
+        width: 34%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        animation: splash-sweep 1.2s ease-in-out infinite;
+      }
+
+      @keyframes splash-sweep {
+        from { transform: translateX(-130%); }
+        to { transform: translateX(320%); }
+      }
+
+      :root[data-smoother-transitions="false"] .splash-progress::after {
+        animation: none;
+        width: 100%;
+        opacity: 0.38;
+      }
+
+      :root[data-smoother-transitions="false"] *,
+      :root[data-smoother-transitions="false"] *::before,
+      :root[data-smoother-transitions="false"] *::after {
+        transition-property: opacity, color, background-color, border-color !important;
+        transition-duration: 110ms !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        :root[data-respect-system-motion="true"] .splash-progress::after {
+          animation: none;
+          width: 100%;
+          opacity: 0.38;
+        }
+
+        :root[data-respect-system-motion="true"] *,
+        :root[data-respect-system-motion="true"] *::before,
+        :root[data-respect-system-motion="true"] *::after {
+          transition-property: opacity, color, background-color, border-color !important;
+          transition-duration: 110ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="splash-toolbar">
+      <button type="button" class="splash-toolbar__button" data-no-drag data-window-action="minimize" data-minimize-control aria-label="Minimize Fulminate">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M3 8.75h10v1.5H3z" />
+        </svg>
+      </button>
+      <button type="button" class="splash-toolbar__button" data-no-drag data-window-action="close" aria-label="Close Fulminate">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M4.2 3.14 8 6.94l3.8-3.8 1.06 1.06-3.8 3.8 3.8 3.8-1.06 1.06L8 9.06l-3.8 3.8-1.06-1.06 3.8-3.8-3.8-3.8z" />
+        </svg>
+      </button>
+    </div>
+    <div class="splash-card" data-splash-loading>
+      <div class="splash-brand">Fulminate</div>
+      <h1 class="splash-title">Warming up.</h1>
+      <p class="splash-copy">The app will open shortly.</p>
+      <div class="splash-progress" aria-hidden="true"></div>
+    </div>
+    <div class="splash-card" data-duplicate-prompt hidden>
+      <div class="splash-brand">Fulminate</div>
+      <h1 class="splash-title">Fulminate is already open</h1>
+      <p class="splash-copy">Would you like to open another window?</p>
+      <p class="splash-note">For smoother work, avoid using the same files in both windows.</p>
+      <div class="splash-actions">
+        <button type="button" class="splash-action splash-action--primary" data-no-drag data-open-another>Open another</button>
+        <button type="button" class="splash-action" data-no-drag data-cancel-launch>Cancel</button>
+      </div>
+    </div>
+    <script type="module" src="/src/splashscreen.ts"></script>
+  </body>
+</html>

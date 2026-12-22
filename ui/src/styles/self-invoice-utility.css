@@ -1,0 +1,123 @@
+.utilities-modal__chooser {
+  display: grid;
+  gap: var(--size-10);
+}
+
+.utilities-modal__icon-button:disabled {
+  border-style: dashed;
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.self-invoice-utility small {
+  color: var(--text-muted);
+  font-size: var(--text-11);
+}
+
+.self-invoice-utility__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--size-12);
+}
+
+.self-invoice-utility__review {
+  display: grid;
+  gap: var(--size-10);
+  padding: var(--size-12);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--app-radius-card);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.self-invoice-utility__summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--size-8);
+}
+
+.self-invoice-utility__summary span {
+  display: grid;
+  gap: var(--size-4);
+  padding: var(--size-8);
+  border-radius: var(--app-radius-control);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: var(--text-11);
+  text-align: center;
+}
+
+.self-invoice-utility__summary strong {
+  color: var(--text);
+  font-size: var(--app-font-label);
+}
+
+.self-invoice-utility__blockers,
+.self-invoice-utility__issues {
+  display: grid;
+  gap: var(--size-8);
+}
+
+.self-invoice-utility__blockers p,
+.self-invoice-utility__ready,
+.self-invoice-utility__asset-warning {
+  margin: 0;
+}
+
+.self-invoice-utility__blockers p,
+.self-invoice-utility__ready {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-6);
+}
+
+.self-invoice-utility__blockers {
+  color: #ffb1b1;
+  font-size: var(--app-font-meta);
+}
+
+.self-invoice-utility__ready {
+  color: #8fe1b2;
+  font-size: var(--app-font-meta);
+}
+
+.self-invoice-utility__asset-warning {
+  color: #ffe39a;
+  font-size: var(--text-11);
+}
+
+.self-invoice-utility__issues {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: var(--size-4);
+}
+
+.self-invoice-utility__issues article {
+  padding: var(--size-8);
+  border-left: 2px solid rgba(255, 198, 55, 0.55);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.self-invoice-utility__issues strong,
+.self-invoice-utility__issues p {
+  font-size: var(--text-11);
+}
+
+.self-invoice-utility__issues strong {
+  color: var(--text);
+}
+
+.self-invoice-utility__issues p {
+  margin: var(--size-4) 0 0;
+  color: #ffe39a;
+}
+
+.self-invoice-utility__issues .is-error {
+  color: #ffb1b1;
+}
+
+@media (max-width: 560px) {
+  .self-invoice-utility__options,
+  .self-invoice-utility__summary {
+    grid-template-columns: 1fr;
+  }
+}

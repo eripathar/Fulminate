@@ -1,0 +1,21 @@
+{
+  "productName": "Fulminate First-time Setup",
+  "identifier": "com.fulminate.first-time-setup",
+  "build": { "frontendDist": "dist" },
+  "app": {
+    "windows": [
+      {
+        "title": "Fulminate First-time Setup",
+        "url": "first-time-setup.html",
+        "width": 620,
+        "height": 560,
+        "minWidth": 420,
+        "minHeight": 550
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' customprotocol: asset:; connect-src 'self' ipc: http://ipc.localhost; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": { "active": false, "icon": ["../src-tauri/icons/icon.ico"] }
+}

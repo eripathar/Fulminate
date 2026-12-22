@@ -1,0 +1,25 @@
+{
+  "productName": "Fulminate Reco",
+  "version": "../../../ui/package.json",
+  "identifier": "com.fulminate.reco",
+  "build": { "frontendDist": "../../../ui/dist-reco" },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Fulminate Reco",
+        "url": "reco.html",
+        "width": 1280,
+        "height": 760,
+        "minWidth": 420,
+        "minHeight": 550,
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' customprotocol: asset:; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": { "active": false, "icon": ["../../../windows/src-tauri/icons/icon.ico"] }
+}

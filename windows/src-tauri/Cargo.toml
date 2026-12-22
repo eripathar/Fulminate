@@ -1,0 +1,42 @@
+[package]
+name = "fulminate"
+version = "0.63.0-alpha.0"
+edition = "2021"
+default-run = "fulminate"
+
+[lib]
+name = "fulminate_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "2.12.5", features = ["tray-icon"] }
+tauri-plugin-dialog = "2.8.3"
+tauri-plugin-opener = "2.7.2"
+tauri-plugin-notification = "2.7.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.157"
+getrandom = "0.3.4"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows-sys = { version = "0.59", features = [
+	"Win32_Foundation",
+	"Win32_Security",
+	"Win32_Security_Credentials",
+	"Win32_Security_Authorization",
+	"Win32_System_Com",
+	"Win32_System_Threading",
+	"Win32_UI_WindowsAndMessaging",
+	"Win32_UI_Shell",
+	"Win32_UI_Shell_Common",
+	"Win32_System_LibraryLoader",
+	"Win32_System_SystemInformation",
+	"Win32_Storage_FileSystem",
+] }
+
+[[bin]]
+name = "fulminate-dev-mcp-bootstrap"
+path = "src/bin/fulminate_dev_mcp_bootstrap.rs"

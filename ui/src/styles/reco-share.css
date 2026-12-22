@@ -1,0 +1,100 @@
+/* Purchase Reco Share dialog. Uses semantic tokens so Light and Dark follow the active theme. */
+.reco-share { border-radius: var(--app-radius-control); }
+.reco-share .reco-share__seg, .reco-share .reco-share__seg button, .reco-share .reco-share__chips button, .reco-share .reco-share__icon { border-radius: var(--app-radius-control); }
+.reco-share__header { align-items: center; }
+.reco-share__header h2 { margin: 0; font-size: var(--text-18); }
+.reco-share__header .reco-share__muted { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+.reco-share__body { display: grid; gap: var(--size-12); overflow-y: auto; padding-bottom: var(--size-12); }
+.reco-share__muted { color: var(--color-text-muted); font-size: var(--text-12); }
+.reco-share__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--size-8); }
+
+.reco-share__seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--color-border-subtle); border-radius: var(--app-radius-control); background: var(--color-surface-subtle); }
+.reco-share__seg button { min-height: var(--control-height-compact); padding: 0 var(--size-12); border: 0; border-radius: calc(var(--app-radius-control) - 1px); background: transparent; color: var(--color-text-secondary); font-size: var(--text-13); font-weight: 600; cursor: pointer; }
+.reco-share__seg button:hover:not(:disabled) { background: var(--color-surface-hover); color: var(--color-text-primary); }
+.reco-share__seg button[aria-pressed="true"] { background: var(--color-accent-subtle); color: var(--color-accent-text); box-shadow: inset 0 0 0 1px var(--color-accent-border); }
+.reco-share__seg button:disabled { cursor: not-allowed; color: var(--color-text-disabled); text-decoration: line-through; }
+.reco-share__count { margin-left: var(--size-4); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+
+.reco-share__nav { display: grid; gap: var(--size-6); }
+.reco-share__progress { display: flex; gap: 2px; height: 6px; }
+.reco-share__progress button { flex: 1 1 0; min-width: 2px; height: 100%; padding: 0; border: 0; border-radius: 3px; background: var(--color-border); cursor: pointer; }
+.reco-share__progress button.is-copied { background: var(--color-success-border); }
+.reco-share__progress button.is-active { box-shadow: 0 0 0 1px var(--color-accent-fill); background: var(--color-accent-subtle); }
+.reco-share__progress button.is-active.is-copied { background: var(--color-success-border); }
+.reco-share__nav-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--size-8); }
+.reco-share__nav-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: var(--text-13); }
+.reco-share__copied-mark { margin-left: var(--size-6); color: var(--color-success-text); vertical-align: -2px; }
+.reco-share__icon { display: inline-grid; place-items: center; width: var(--control-height-standard); height: var(--control-height-standard); border: 1px solid var(--color-border); border-radius: var(--app-radius-control); background: var(--color-surface-subtle); color: var(--color-text-primary); cursor: pointer; }
+.reco-share__icon:disabled { cursor: not-allowed; color: var(--color-text-disabled); border-style: dashed; }
+
+.reco-share__recipient { display: grid; gap: var(--size-6); padding-top: var(--size-4); border-top: 1px solid var(--color-border-subtle); }
+.reco-share__recipient-head { display: flex; justify-content: space-between; gap: var(--size-8); }
+.reco-share__link { border: 0; background: none; padding: 0; color: var(--color-accent-text); font-size: var(--text-12); font-weight: 700; cursor: pointer; }
+.reco-share__greeting { display: flex; gap: var(--size-4); }
+.reco-share__greeting input { min-height: var(--control-height-standard); padding: 0 var(--size-10); border: 1px solid var(--color-control-border); border-radius: var(--app-radius-control); background: var(--color-control-bg); color: var(--color-text-primary); font-size: var(--text-13); }
+.reco-share__greeting-word { flex: 0 0 5rem; width: 5rem; }
+.reco-share__greeting-salutation { flex: 0 0 7rem; width: 7rem; }
+.reco-share__greeting-name { flex: 1 1 auto; min-width: 0; }
+.reco-share__greeting input::placeholder { color: var(--color-control-placeholder); }
+
+.reco-share__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-6); }
+.reco-share__chips button { display: inline-flex; align-items: center; gap: var(--size-4); min-height: var(--control-height-compact); padding: 0 var(--size-10); border: 1px solid var(--color-border); border-radius: var(--app-radius-control); background: transparent; color: var(--color-text-secondary); font-size: var(--text-12); font-weight: 700; cursor: pointer; }
+.reco-share__chips button[aria-pressed="true"] { border-color: var(--color-accent-border); background: var(--color-accent-subtle); color: var(--color-accent-text); }
+.reco-share__options { display: inline-flex; align-items: center; gap: var(--size-8); }
+
+.reco-share__preview { max-height: 22rem; overflow: auto; padding: var(--size-16); border: 1px solid var(--color-border-subtle); border-radius: var(--app-radius-control); background: var(--color-surface-subtle); font-size: var(--text-13); transition: opacity var(--transition); }
+.reco-share__preview.is-pending { opacity: 0.6; }
+.reco-share__preview p { margin: 0; min-height: 1.45em; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Letter previews take their colours from shareImageTheme.ts (inline --share-* variables), the same palette the image uses. */
+.reco-share__preview--paper { border-color: var(--share-cardBorder); background: var(--share-card); color: var(--share-ink); }
+.reco-share__preview--themed { box-shadow: 0 0 0 var(--size-8) var(--share-canvas); margin: var(--size-8); }
+.reco-share__preview--themed [data-part="header"] { font-family: var(--font-family-title); font-size: var(--text-18); }
+.reco-share__preview--themed [data-part="header"]::after { content: ""; display: block; width: 2.25rem; height: 3px; margin-top: var(--size-6); border-radius: 2px; background: var(--share-accent); }
+.reco-share__preview--themed [data-part="subheader"] { color: var(--share-muted); }
+.reco-share__preview--themed th, .reco-share__preview--themed td { border-bottom-color: var(--share-grid) !important; } /* Overrides the email's inline grey rule. */
+.reco-share__preview--themed thead th { background: var(--share-headBg); color: var(--share-headInk); font-weight: 600; }
+.reco-share__preview--themed tbody tr:nth-child(even) td { background: var(--share-zebra); }
+.reco-share__preview--themed tfoot th { border-top: 1px solid var(--share-totalRule); background: var(--share-totalBg); }
+.reco-share__letter p { margin: 0 0 0.7em; }
+.reco-share__letter table { margin: 0.4em 0 0.9em; font-variant-numeric: tabular-nums; }
+.reco-share__letter [data-part$="-title"] { margin-top: var(--size-20); font-family: var(--font-family-title); font-size: var(--text-15); }
+.reco-share__letter th, .reco-share__letter td { white-space: nowrap; }
+
+.reco-share__edit-tools { display: inline-flex; align-items: center; gap: var(--size-8); }
+.reco-share__seg--icons button { display: inline-grid; place-items: center; min-width: var(--control-height-compact); padding: 0 var(--size-8); }
+.reco-share__mode-icon { margin-right: var(--size-4); vertical-align: -2px; }
+.reco-share__editor { display: block; width: 100%; min-height: 18rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; line-height: 1.45; resize: vertical; }
+.reco-share__editor:focus-visible { outline: none; }
+.reco-share__letter.is-editing [data-part] { border-radius: var(--app-radius-control); outline: 1px dashed var(--color-border-strong); outline-offset: 2px; cursor: text; }
+.reco-share__letter.is-editing [data-part]:focus { outline: 2px solid var(--color-focus-ring); }
+.reco-share__warnings { margin: 0; padding-left: var(--size-16); color: var(--color-warning-text); font-size: var(--text-12); }
+.reco-share__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-12); padding-top: var(--size-10); padding-bottom: var(--size-12); border-top: 1px solid var(--color-border-subtle); }
+.reco-share__keys { flex: 1; color: var(--color-text-muted); font-size: var(--text-11); }
+.reco-share__keys kbd { margin: 0 2px; padding: 1px 5px; border: 1px solid var(--color-border); border-radius: var(--app-radius-control); font: inherit; }
+.reco-share__compliance { min-height: var(--control-height-large); font-size: var(--text-12); white-space: nowrap; cursor: pointer; }
+.reco-share__toast { font-size: var(--text-12); color: var(--color-success-text); }
+.reco-share__toast.is-error { color: var(--color-danger-text); }
+.reco-share__footer .purchase-button { display: inline-flex; align-items: center; gap: var(--size-6); }
+
+.reco-share button:focus-visible, .reco-share input:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+/* Client Profile contact person (Share inputs). */
+.client-contact-person__fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: var(--size-12); }
+.client-contact-person__fields label { display: grid; gap: var(--size-4); font-size: var(--text-12); font-weight: 600; color: var(--color-text-secondary); }
+.client-contact-person__fields input { min-height: var(--control-height-standard); padding: 0 var(--size-10); border: 1px solid var(--color-control-border); border-radius: var(--app-radius-control); background: var(--color-control-bg); color: var(--color-text-primary); font-size: var(--text-13); }
+.client-contact-person__fields label, .client-contact-person__fields input { min-width: 0; }
+.client-contact-person__fields input { width: 100%; box-sizing: border-box; }
+.client-contact-person__form, .client-contact-person__saved, .client-contact-person__empty { display: grid; gap: var(--size-8); }
+.client-contact-person__muted, .client-contact-person__note { margin: 0; color: var(--color-text-muted); font-size: var(--text-12); }
+.client-contact-person__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-12); }
+.client-contact-person__greeting { display: inline-flex; flex: 1 1 12rem; align-items: center; min-width: 0; gap: var(--size-4); color: var(--color-text-secondary); font-size: var(--text-12); }
+.client-contact-person__greeting > span { min-width: 0; overflow-wrap: anywhere; }
+.client-contact-person__footer .client-contact-person__actions { margin-left: auto; }
+.client-contact-person__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--size-12); }
+.client-contact-person__saved .client-contact-person__actions .client-profile__link,
+.client-modal--profile .client-profile__contact-choice { min-height: 2rem; padding: 0.35rem 0.65rem; border: 1px solid var(--color-border-subtle); border-radius: 4px; background: var(--color-surface-subtle); font-size: var(--text-12); }
+.client-contact-person__saved .client-contact-person__actions .client-profile__link:hover,
+.client-modal--profile .client-profile__contact-choice:hover { background: var(--color-surface-hover); text-decoration: none; }
+.client-contact-person__error { margin: 0; color: var(--color-danger-text); font-size: var(--text-12); }
+.client-contact-person input:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+@media (max-width: 30rem) { .client-contact-person__fields { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,152 @@
+.route-scene {
+  min-height: 100%;
+  view-transition-name: route-scene;
+}
+
+.route-scene--forward {
+  animation: route-scene-forward 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.route-scene--back {
+  animation: route-scene-back 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.workspace-topbar__title-button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.workspace-topbar__title-button:hover {
+  opacity: 0.9;
+  transform: translateX(-2px);
+}
+
+.workspace-topbar__title-button:hover .workspace-topbar__back-icon {
+  animation: workspace-title-chevron-flash 0.75s ease-out;
+}
+
+.workspace-topbar__title-button:focus-visible {
+  outline: 2px solid rgba(241, 184, 78, 0.7);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.workspace-topbar__title-button .workspace-topbar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-topbar__title-button .workspace-topbar__title-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin-left: 0.75rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-border-subtle);
+}
+
+.workspace-topbar__title-button .workspace-topbar__title-copy > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes workspace-title-chevron-flash {
+  0% {
+    color: inherit;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  40% {
+    color: #fff1b7;
+    filter: drop-shadow(0 0 0.22rem rgba(255, 215, 95, 1)) drop-shadow(0 0 0.72rem rgba(241, 184, 78, 0.95));
+  }
+
+  100% {
+    color: inherit;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .workspace-topbar__title-button:hover .workspace-topbar__back-icon {
+    animation: none;
+  }
+}
+
+@keyframes route-scene-forward {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes route-scene-back {
+  from {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes route-scene-old {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes route-scene-new {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@supports (view-transition-name: route-scene) {
+  ::view-transition-old(route-scene) {
+    animation: route-scene-old 150ms ease both;
+  }
+
+  ::view-transition-new(route-scene) {
+    animation: route-scene-new 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .route-scene--forward,
+  :root[data-respect-system-motion="true"] .route-scene--back,
+  :root[data-respect-system-motion="true"]::view-transition-old(route-scene),
+  :root[data-respect-system-motion="true"]::view-transition-new(route-scene) {
+    animation: none;
+  }
+}

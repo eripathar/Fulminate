@@ -1,0 +1,139 @@
+.manual-download-toast-stack {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: calc(var(--z-modal-backdrop) + 10);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: none;
+  max-width: 480px;
+}
+
+.manual-download-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 9px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(16, 20, 26, 0.96);
+  box-shadow: 0 9px 30px rgba(0, 0, 0, 0.38);
+  font-family: inherit;
+  animation: manual-download-toast-in 200ms ease-out;
+  min-width: 0;
+}
+
+@keyframes manual-download-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.manual-download-toast--failed {
+  border-color: rgba(255, 120, 130, 0.32);
+  background: rgba(48, 18, 22, 0.96);
+}
+
+.manual-download-toast__icon {
+  flex: 0 0 auto;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 198, 55, 0.14);
+  color: #ffc637;
+}
+
+.manual-download-toast--failed .manual-download-toast__icon {
+  background: rgba(255, 120, 130, 0.18);
+  color: #ff9cab;
+}
+
+.manual-download-toast__body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.manual-download-toast__filename {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e7ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.manual-download-toast__meta {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: rgba(208, 197, 175, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.manual-download-toast--failed .manual-download-toast__meta {
+  color: rgba(255, 156, 171, 0.85);
+}
+
+.manual-download-toast__btn {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 198, 55, 0.32);
+  background: rgba(255, 198, 55, 0.08);
+  color: #ffc637;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.manual-download-toast__btn:hover {
+  background: rgba(255, 198, 55, 0.18);
+  border-color: rgba(255, 198, 55, 0.5);
+}
+
+.manual-download-toast__icon-btn {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba(208, 197, 175, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.manual-download-toast__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7ee;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.manual-download-toast__close {
+  margin-left: 1px;
+}

@@ -1,0 +1,511 @@
+name: Reco - PyPI Package and Plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Package destination
+        type: choice
+        required: true
+        default: artifact-only
+        options:
+          - artifact-only
+          - testpypi
+          - pypi
+          - github-release
+          - pypi-and-github-release
+      release_tag:
+        description: Existing approved release tag (required for either GitHub Release option)
+        type: string
+        required: false
+
+permissions: {}
+
+jobs:
+  build-distributions:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    permissions:
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.build-artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13.2'
+      - name: Install build tools
+        run: python -m pip install build==1.6.1 twine==7.0.0 setuptools==84.2.1
+      - name: Verify current release versions
+        run: python -B devscripts/check_build_version.py --root .
+      - name: Install locked legacy source-bundle helpers
+        run: |
+          $helpers = @(python -B packages/pypi/legacy/build_skill.py --helper-requirements)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install @helpers
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build distributions
+        run: python packages/pypi/build_package.py --no-isolation --outdir dist
+      - name: Check distribution metadata
+        run: python -m twine check --strict dist/*
+      - name: Build online Reco skill ZIP and legacy skill and plugin ZIPs
+        run: |
+          $wheel = @(Get-ChildItem dist -File -Filter '*.whl')
+          if ($wheel.Count -ne 1) { throw 'Expected one release wheel.' }
+          python -B packages/pypi/build_skill.py --wheel $wheel[0].FullName --outdir plugin-dist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B packages/pypi/legacy/build_skill.py --wheel $wheel[0].FullName --outdir plugin-dist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B packages/pypi/legacy/build_skill.py --wheel $wheel[0].FullName --plugin --outdir plugin-dist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Release checksums are written by the publisher from the verified Actions digests.
+          Remove-Item plugin-dist/*.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: build-artifact
+        with:
+          name: fulminate-reco-build-files
+          path: |
+            dist/
+            plugin-dist/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  build-offline-plugins:
+    needs: build-distributions
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: ubuntu-24.04
+            platform: ubuntu
+    defaults:
+      run:
+        shell: pwsh
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build-distributions.outputs.artifact_id }}
+          digest-mismatch: error
+      - name: Locate the single existing wheel
+        run: |
+          $wheel = @(Get-ChildItem dist -File -Filter '*.whl')
+          if ($wheel.Count -ne 1) { throw 'Expected one release wheel.' }
+          "WHEEL_PATH=$($wheel[0].FullName)" >> $env:GITHUB_ENV
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Resolve native dependency wheels for Python 3.12
+        run: python -B packages/pypi/build_skill.py --wheel $env:WHEEL_PATH --wheelhouse wheelhouse --download-wheels
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Resolve native dependency wheels for Python 3.13
+        run: python -B packages/pypi/build_skill.py --wheel $env:WHEEL_PATH --wheelhouse wheelhouse --download-wheels
+      - name: Assemble one complete offline plugin for this platform
+        run: python -B packages/pypi/build_skill.py --wheel $env:WHEEL_PATH --wheelhouse wheelhouse --plugin --outdir plugin-dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fulminate-offline-build-${{ matrix.platform }}
+          path: plugin-dist/fulminate-reco-plugin-${{ matrix.platform }}-*.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  build-and-verify:
+    needs: [build-distributions, build-offline-plugins]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+        python: ['3.12', '3.13']
+    defaults:
+      run:
+        shell: pwsh
+    permissions:
+      contents: read
+    env:
+      PLUGIN_PLATFORM: ${{ matrix.os == 'windows-latest' && 'windows' || 'ubuntu' }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build-distributions.outputs.artifact_id }}
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fulminate-offline-build-${{ env.PLUGIN_PLATFORM }}
+          path: plugin-dist/
+          digest-mismatch: error
+      - name: Verify clean installations outside the checkout
+        run: |
+          $wheel = @(Get-ChildItem dist -File -Filter '*.whl')
+          $sdist = @(Get-ChildItem dist -File -Filter '*.tar.gz')
+          if ($wheel.Count -ne 1 -or $sdist.Count -ne 1) {
+            throw 'Expected one wheel and one source archive in dist.'
+          }
+          $packages = @{ wheel = $wheel[0]; sdist = $sdist[0] }
+          $pythonPath = if ($IsWindows) { 'Scripts/python.exe' } else { 'bin/python' }
+          $smokeTest = Join-Path $env:GITHUB_WORKSPACE 'packages/pypi/verify_installation.py'
+          Set-Location -LiteralPath $env:RUNNER_TEMP
+          foreach ($kind in 'wheel', 'sdist') {
+            $package = $packages[$kind]
+            $venv = Join-Path $env:RUNNER_TEMP "fulminate-$kind"
+            python -m venv $venv
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $installedPython = Join-Path $venv $pythonPath
+            & $installedPython -I -m pip install $package.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & $installedPython -I -m pip check
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & $installedPython -I $smokeTest
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Verify online skill and complete offline plugin
+        run: |
+          $wheel = @(Get-ChildItem dist -File -Filter '*.whl')
+          if ($wheel.Count -ne 1) { throw 'Expected one release wheel.' }
+          $skill = @(Get-ChildItem plugin-dist -File -Filter 'fulminate-reco-skills-*.zip')
+          $plugins = @(Get-ChildItem plugin-dist -File -Filter "fulminate-reco-plugin-$env:PLUGIN_PLATFORM-*.zip")
+          if ($skill.Count -ne 1 -or $plugins.Count -ne 1) { throw 'Expected one online skill ZIP and one offline plugin ZIP.' }
+          $runtime = Join-Path $env:RUNNER_TEMP 'skill-runtime'
+          python -m venv $runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $pythonPath = if ($IsWindows) { 'Scripts/python.exe' } else { 'bin/python' }
+          $runtimePython = Join-Path $runtime $pythonPath
+          $wheelPython = Join-Path (Join-Path $env:RUNNER_TEMP 'fulminate-wheel') $pythonPath
+          $verifier = (Resolve-Path 'packages/pypi/verify_skill.py').Path
+          python -B $verifier $skill[0].FullName --wheel $wheel[0].FullName --python $runtimePython --wheel-python $wheelPython
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $plugin = $plugins[0].FullName
+          # A clean venv is used for both. Each verification creates its own private runtime.
+          # Ubuntu additionally has no OS network interface; Windows uses the verifier's blocked proxy/index.
+          if ($IsLinux) {
+            $runnerPython = (Get-Command python).Source
+            sudo -n unshare --net -- $runnerPython -B $verifier $plugin --wheel $wheel[0].FullName --python $runtimePython --wheel-python $wheelPython
+          } else {
+            python -B $verifier $plugin --wheel $wheel[0].FullName --python $runtimePython --wheel-python $wheelPython
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify legacy skill and plugin ZIPs with host-installed dependencies
+        run: |
+          $wheel = @(Get-ChildItem dist -File -Filter '*.whl')
+          $archives = @(Get-ChildItem plugin-dist -File -Filter 'fulminate-reco-*legacy-*.zip')
+          if ($wheel.Count -ne 1 -or $archives.Count -ne 2) { throw 'Expected one wheel and two legacy ZIPs.' }
+          # Legacy ZIPs bundle pure-Python helpers only; the host supplies the native packages.
+          $runtime = Join-Path $env:RUNNER_TEMP 'legacy-runtime'
+          python -m venv $runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $pythonPath = if ($IsWindows) { 'Scripts/python.exe' } else { 'bin/python' }
+          $runtimePython = Join-Path $runtime $pythonPath
+          & $runtimePython -I -m pip install 'openpyxl>=3.1.3,<4' 'pandas>=2.0' psutil 'pydantic>=2.9,<3'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $wheelPython = Join-Path (Join-Path $env:RUNNER_TEMP 'fulminate-wheel') $pythonPath
+          foreach ($archive in $archives) {
+            python -B packages/pypi/legacy/verify_skill.py $archive.FullName --wheel $wheel[0].FullName --python $runtimePython --wheel-python $wheelPython
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  save-verified-files:
+    needs: [build-distributions, build-and-verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      wheel_sha256: ${{ steps.files.outputs.wheel_sha256 }}
+      sdist_sha256: ${{ steps.files.outputs.sdist_sha256 }}
+      windows_sha256: ${{ steps.files.outputs.windows_sha256 }}
+      ubuntu_sha256: ${{ steps.files.outputs.ubuntu_sha256 }}
+      skill_sha256: ${{ steps.files.outputs.skill_sha256 }}
+      legacy_plugin_sha256: ${{ steps.files.outputs.legacy_plugin_sha256 }}
+      legacy_skill_sha256: ${{ steps.files.outputs.legacy_skill_sha256 }}
+      windows_name: ${{ steps.files.outputs.windows_name }}
+      ubuntu_name: ${{ steps.files.outputs.ubuntu_name }}
+      skill_name: ${{ steps.files.outputs.skill_name }}
+      legacy_plugin_name: ${{ steps.files.outputs.legacy_plugin_name }}
+      legacy_skill_name: ${{ steps.files.outputs.legacy_skill_name }}
+      engine_version: ${{ steps.files.outputs.engine_version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build-distributions.outputs.artifact_id }}
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: fulminate-offline-build-*
+          merge-multiple: true
+          path: plugin-dist/
+          digest-mismatch: error
+      - name: Record hashes of the exact verified files
+        id: files
+        shell: pwsh
+        run: |
+          $patterns = @{
+            wheel = 'dist/*.whl'
+            sdist = 'dist/*.tar.gz'
+            windows = 'plugin-dist/fulminate-reco-plugin-windows-*.zip'
+            ubuntu = 'plugin-dist/fulminate-reco-plugin-ubuntu-*.zip'
+            skill = 'plugin-dist/fulminate-reco-skills-*.zip'
+            legacy_plugin = 'plugin-dist/fulminate-reco-plugin-legacy-*.zip'
+            legacy_skill = 'plugin-dist/fulminate-reco-skill-legacy-*.zip'
+          }
+          if (@(Get-ChildItem dist -File).Count -ne 2 -or @(Get-ChildItem plugin-dist -File).Count -ne 5) {
+            throw 'Unexpected verified artifact contents.'
+          }
+          foreach ($kind in $patterns.Keys) {
+            $matchesFound = @(Get-ChildItem -Path $patterns[$kind] -File)
+            if ($matchesFound.Count -ne 1) { throw "Expected exactly one $kind file." }
+            $file = $matchesFound[0]
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "${kind}_sha256=$hash" >> $env:GITHUB_OUTPUT
+            if ($kind -notin 'wheel', 'sdist') { "${kind}_name=$($file.Name)" >> $env:GITHUB_OUTPUT }
+            if ($kind -eq 'wheel') {
+              if ($file.Name -cnotmatch '^fulminate-(\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?)-py3-none-any\.whl$') {
+                throw 'The verified wheel has an invalid release filename.'
+              }
+              "engine_version=$($Matches[1])" >> $env:GITHUB_OUTPUT
+            }
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fulminate-pypi
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+      # Each ZIP is its own unwrapped artifact (archive: false), named after the file.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: plugin-dist/${{ steps.files.outputs.windows_name }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: plugin-dist/${{ steps.files.outputs.ubuntu_name }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: plugin-dist/${{ steps.files.outputs.skill_name }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: plugin-dist/${{ steps.files.outputs.legacy_plugin_name }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: plugin-dist/${{ steps.files.outputs.legacy_skill_name }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-testpypi:
+    if: inputs.target == 'testpypi' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: save-verified-files
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fulminate-pypi
+          digest-mismatch: error
+          path: dist/
+      - &verify-publish-files
+        name: Verify tested Python distribution hashes
+        shell: bash
+        working-directory: dist
+        env:
+          WHEEL_SHA256: ${{ needs.save-verified-files.outputs.wheel_sha256 }}
+          SDIST_SHA256: ${{ needs.save-verified-files.outputs.sdist_sha256 }}
+        run: |
+          shopt -s nullglob dotglob
+          files=(*)
+          wheel=(*.whl)
+          sdist=(*.tar.gz)
+          if (( ${#files[@]} != 2 || ${#wheel[@]} != 1 || ${#sdist[@]} != 1 )); then
+            echo 'Expected exactly one wheel and one source archive.' >&2
+            exit 1
+          fi
+          if [[ ! -f "${wheel[0]}" || -L "${wheel[0]}" || ! -f "${sdist[0]}" || -L "${sdist[0]}" ||
+                ! "$WHEEL_SHA256" =~ ^[0-9a-f]{64}$ || ! "$SDIST_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo 'Missing or invalid tested distribution hashes or files.' >&2
+            exit 1
+          fi
+          printf '%s  %s\n' "$WHEEL_SHA256" "${wheel[0]}" "$SDIST_SHA256" "${sdist[0]}" | sha256sum --check --strict
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    # The standalone PyPI choice intentionally skips the GitHub release job.
+    if: >-
+      ${{ !cancelled() && needs.save-verified-files.result == 'success'
+          && github.repository == 'eripathar/Fulminate'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+          && (inputs.target == 'pypi' || (inputs.target == 'pypi-and-github-release'
+              && needs.attach-approved-plugin.result == 'success')) }}
+    needs: [save-verified-files, attach-approved-plugin]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fulminate-pypi
+          digest-mismatch: error
+          path: dist/
+      - *verify-publish-files
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0
+
+  attach-approved-plugin:
+    if: >-
+      github.repository == 'eripathar/Fulminate'
+      && (inputs.target == 'github-release' || inputs.target == 'pypi-and-github-release')
+      && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: save-verified-files
+    runs-on: ubuntu-latest
+    environment: github-release
+    concurrency: {group: publish-existing-packaging-artifact, queue: max}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.save-verified-files.outputs.windows_name }}
+          skip-decompress: true
+          path: plugin-dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.save-verified-files.outputs.ubuntu_name }}
+          skip-decompress: true
+          path: plugin-dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.save-verified-files.outputs.skill_name }}
+          skip-decompress: true
+          path: plugin-dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.save-verified-files.outputs.legacy_plugin_name }}
+          skip-decompress: true
+          path: plugin-dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.save-verified-files.outputs.legacy_skill_name }}
+          skip-decompress: true
+          path: plugin-dist/
+      - name: Attach the exact tested skill and plugin ZIPs to the existing approved release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CONFIRMED_PUBLIC_REPOSITORY: ${{ vars.FULMINATE_PUBLIC_REPOSITORY }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          BUILT_COMMIT: ${{ github.sha }}
+          VERIFIED: ${{ toJSON(needs.save-verified-files.outputs) }}
+          ENGINE_VERSION: ${{ needs.save-verified-files.outputs.engine_version }}
+        run: |
+          if ($env:CONFIRMED_PUBLIC_REPOSITORY -ne $env:GH_REPO) {
+            throw 'Confirm the final public repository and set FULMINATE_PUBLIC_REPOSITORY before publication.'
+          }
+          $zips = @(Get-ChildItem plugin-dist -File)
+          if ($zips.Count -ne 5 -or ($zips | Where-Object Extension -cne '.zip')) {
+            throw 'Expected the five verified ZIPs.'
+          }
+          $version = $env:ENGINE_VERSION
+          $semver = $version -creplace 'a(\d+)$', '-alpha.$1'
+          if ([string]::IsNullOrWhiteSpace($version) -or $env:RELEASE_TAG -cnotin @($version, "v$version", "$version-prealpha", "v$version-prealpha", $semver, "v$semver")) {
+            throw 'Release tag and engine version differ.'
+          }
+          $verified = $env:VERIFIED | ConvertFrom-Json
+          $expectedHashes = @{}
+          foreach ($kind in 'windows', 'ubuntu', 'skill', 'legacy_plugin', 'legacy_skill') {
+            $expectedHashes[$verified."${kind}_name"] = $verified."${kind}_sha256"
+          }
+          $upload = @()
+          foreach ($zip in $zips) {
+            $expected = $expectedHashes[$zip.Name]
+            $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($expected -notmatch '^[a-f0-9]{64}$' -or $hash -ne $expected) {
+              throw "The downloaded artifact differs from the tested ZIP: $($zip.Name)"
+            }
+            $checksum = "$($zip.FullName).sha256"
+            [IO.File]::WriteAllText($checksum, "$hash  $($zip.Name)`n", [Text.Encoding]::ASCII)
+            $upload += $zip.FullName, $checksum
+          }
+          $commit = gh api "repos/$env:GH_REPO/commits/refs/tags/$env:RELEASE_TAG" --jq '.sha'
+          if ($LASTEXITCODE -ne 0 -or $commit -ne $env:BUILT_COMMIT) { throw 'Release tag does not identify the tested source.' }
+          $result = gh release view $env:RELEASE_TAG --repo $env:GH_REPO --json assets,body,isDraft,isImmutable
+          if ($LASTEXITCODE -ne 0) { throw 'Create and approve the draft release separately before attaching the ZIPs.' }
+          $release = $result | ConvertFrom-Json
+          if ($release.isImmutable -or -not $release.isDraft) { throw 'Add assets to a mutable draft before publishing.' }
+          if (-not ([string]$release.body).Contains("<!-- Fulminate release source: $commit -->")) { throw 'The draft must belong to the same verified packaging commit.' }
+          $duplicates = $upload | ForEach-Object { Split-Path -Leaf $_ } | Where-Object { $_ -in $release.assets.name }
+          if ($duplicates) { throw "Release assets already exist: $($duplicates -join ', ')" }
+          gh release upload $env:RELEASE_TAG @upload --repo $env:GH_REPO
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  remove-temporary-artifacts:
+    needs: [save-verified-files, publish-testpypi, publish-pypi, attach-approved-plugin]
+    if: >-
+      ${{ !cancelled() && needs.save-verified-files.result == 'success'
+          && contains(fromJSON('["success", "skipped"]'), needs.publish-testpypi.result)
+          && contains(fromJSON('["success", "skipped"]'), needs.publish-pypi.result)
+          && contains(fromJSON('["success", "skipped"]'), needs.attach-approved-plugin.result) }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete temporary Reco build artifacts from this run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Collect all matches before deleting so the list does not change during pagination.
+          if ! artifact_ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '
+            .artifacts[] | select(.name == "fulminate-reco-build-files"
+              or .name == "fulminate-offline-build-ubuntu"
+              or .name == "fulminate-offline-build-windows") | .id'); then
+            echo '::warning::Could not list temporary Reco artifacts. They will expire automatically.'
+            exit 0
+          fi
+          if [[ -z "$artifact_ids" ]]; then exit 0; fi
+          while IFS= read -r artifact_id; do
+            if [[ ! "$artifact_id" =~ ^[1-9][0-9]*$ ]]; then
+              echo '::warning::GitHub returned an invalid temporary artifact ID.'
+            elif ! gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --silent; then
+              echo "::warning::Could not delete temporary Reco artifact $artifact_id. It will expire automatically."
+            fi
+          done <<< "$artifact_ids"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fulminate Reco"
+  short_description: "Reconcile GST files offline; no desktop app required"

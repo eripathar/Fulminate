@@ -1,0 +1,294 @@
+.ui-panel {
+  background: var(--ui-panel-bg);
+  border: 1px solid var(--ui-panel-border);
+  box-shadow: var(--ui-panel-shadow);
+}
+
+.ui-panel__shine,
+.glass-panel__shine {
+  background: var(--ui-panel-shine);
+}
+
+.ui-section-card,
+.preco-basic__section,
+.purchase-section-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: var(--ui-section-padding);
+  border-radius: var(--ui-section-radius);
+  background: var(--ui-panel-bg-soft);
+  border: 1px solid var(--ui-panel-border-strong);
+}
+
+.ui-section-header,
+.preco-basic__section-header,
+.purchase-section-card__header,
+.dashboard-panel__header,
+.reco-panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ui-inline-banner,
+.purchase-inline-error,
+.purchase-inline-note {
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  font-size: var(--font-body);
+}
+
+.ui-inline-banner--error,
+.purchase-inline-error {
+  background: var(--ui-banner-error-bg);
+  border: 1px solid var(--ui-banner-error-border);
+  color: var(--ui-banner-error-text);
+}
+
+.ui-inline-banner--note,
+.purchase-inline-note {
+  background: var(--ui-banner-note-bg);
+  border: 1px solid var(--ui-banner-note-border);
+  color: var(--ui-text-primary);
+}
+
+.ui-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--ui-grid-min, 18rem), 1fr));
+  gap: var(--ui-grid-gap, 1rem);
+  align-items: stretch;
+}
+
+.ui-auto-grid > * {
+  min-width: 0;
+}
+
+.ui-auto-grid--dashboard {
+  --ui-grid-min: 16rem;
+  --ui-grid-gap: 1.5rem;
+}
+
+.ui-auto-grid--reco-cards {
+  --ui-grid-min: 20rem;
+  --ui-grid-gap: 1rem;
+}
+
+.ui-four-column-grid {
+  grid-template-columns: repeat(4, minmax(12rem, 1fr));
+}
+
+
+.ui-reco-workspace {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-reco-workspace .ui-reco-workspace__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-reco-workspace__grid > .preco-basic__column {
+  display: flex;
+}
+
+.ui-reco-workspace__grid > .preco-basic__column > .preco-basic__section {
+  width: 100%;
+  height: 100%;
+}
+
+.ui-reco-workspace__footer {
+  display: flex;
+  align-self: start;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.ui-reco-workspace__footer--after-1 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.ui-reco-workspace__footer--after-2 {
+  grid-column: 2;
+}
+
+.ui-reco-workspace__footer--after-3 {
+  grid-column: 3;
+}
+
+.ui-reco-workspace__footer--after-4 {
+  grid-column: 4;
+}
+
+
+.preco-basic__column > .ui-section-card,
+.preco-basic__column > .preco-basic__section,
+.preco-basic__column > .purchase-section-card {
+  height: 100%;
+}
+
+.purchase-page {
+  --ui-section-radius: 4px;
+  --purchase-btn-radius: 4px;
+  --purchase-btn-border: var(--ui-button-border);
+  --purchase-btn-ghost-bg: var(--ui-button-ghost-bg);
+  --purchase-btn-ghost-bg-hover: var(--ui-button-ghost-bg-hover);
+  --purchase-btn-ghost-border-hover: var(--ui-button-ghost-border-hover);
+  --purchase-btn-primary-bg: var(--ui-button-primary-bg);
+  --purchase-btn-primary-bg-hover: var(--ui-button-primary-bg-hover);
+  --purchase-btn-primary-bg-active: var(--ui-button-primary-bg-active);
+}
+
+.purchase-button,
+.purchase-text-button,
+.purchase-upload-card,
+.purchase-template-bar,
+.purchase-modal__close,
+.dashboard-launcher-card {
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+}
+
+.dashboard-launcher-card {
+  border-color: color-mix(in srgb, var(--ui-button-border) 40%, rgba(255, 255, 255, 0.05));
+  background: var(--ui-surface-action);
+}
+
+.dashboard-launcher-card:hover {
+  border-color: var(--ui-accent-hover);
+  background: var(--ui-surface-action-hover);
+}
+
+.ui-advanced-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(14rem, 0.72fr);
+  gap: 0.4rem;
+  align-items: start;
+}
+
+.ui-advanced-side-stack {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.ui-tier-matrix-row {
+  grid-template-columns: minmax(4.45rem, 0.56fr) repeat(3, minmax(3.6rem, 0.62fr)) minmax(4.25rem, 0.42fr);
+}
+
+.ui-cleanup-body {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.ui-field-stack {
+  display: grid;
+  gap: 0.08rem;
+}
+
+.ui-short-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+}
+
+.ui-note {
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.ui-check,
+.purchase-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-text-primary);
+  font-size: 0.88rem;
+}
+
+.ui-check__input,
+.purchase-check input,
+.dashboard-launcher-inline-toggle input {
+  width: var(--ui-check-size);
+  height: var(--ui-check-size);
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--ui-check-accent);
+  cursor: pointer;
+}
+
+.ui-check__input:disabled,
+.purchase-check input:disabled,
+.dashboard-launcher-inline-toggle input:disabled {
+  cursor: not-allowed;
+}
+
+.ui-check--disabled,
+.purchase-check--disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 96rem) {
+  .ui-four-column-grid {
+    grid-template-columns: repeat(3, minmax(12rem, 1fr));
+  }
+
+  .ui-reco-workspace .ui-reco-workspace__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+
+  .ui-reco-workspace__footer--after-4 {
+    grid-column: 1;
+  }
+
+}
+
+@media (max-width: 72rem) {
+  .ui-four-column-grid {
+    grid-template-columns: repeat(2, minmax(12rem, 1fr));
+  }
+
+  .ui-reco-workspace .ui-reco-workspace__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+  .ui-reco-workspace__footer--after-3 {
+    grid-column: 1;
+  }
+
+  .ui-reco-workspace__footer--after-4 {
+    grid-column: 2;
+  }
+
+}
+
+@media (max-width: 45rem) {
+  .ui-four-column-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-reco-workspace .ui-reco-workspace__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  .ui-reco-workspace__footer {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

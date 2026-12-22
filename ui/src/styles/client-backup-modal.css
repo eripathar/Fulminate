@@ -1,0 +1,150 @@
+.client-backup-modal__section {
+  display: grid;
+  gap: var(--size-8);
+}
+
+.client-backup-modal__section h3,
+.client-backup-modal__section p {
+  margin: 0;
+}
+
+.client-backup-modal__section h3:not(.client-data-modal__section-title) {
+  color: var(--color-text-secondary);
+  font-size: var(--app-font-meta);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.client-backup-modal__options label,
+.client-backup-modal__restore-option {
+  display: inline-flex;
+  gap: var(--size-8);
+  align-items: center;
+  min-height: var(--control-height-large);
+  color: var(--color-text-primary);
+  font-size: var(--app-font-label);
+}
+
+.client-backup-modal__options { display: grid; gap: var(--size-8); }
+.client-backup-modal__restore-option select { min-height: var(--control-height-standard); }
+
+.client-backup-modal__restore-review {
+  display: grid;
+  gap: var(--size-8);
+  padding-top: var(--size-4);
+}
+
+.client-backup-modal__restore-review p { margin: 0; }
+
+.client-backup-modal__selection-summary,
+.client-backup-modal__contents,
+.client-backup-modal__passwords {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  gap: var(--size-12);
+  align-items: start;
+}
+
+.client-backup-modal__contents,
+.client-backup-modal__passwords {
+  padding-top: var(--size-8);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.client-backup-modal__field-label {
+  color: var(--color-text-secondary);
+  font-size: var(--app-font-label);
+  font-weight: 700;
+}
+
+.client-backup-modal__selection-copy,
+.client-backup-modal__content-options,
+.client-backup-modal__passwords > span:last-child {
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.client-backup-modal__change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-6);
+  min-height: 32px;
+  padding: 0;
+  color: var(--color-accent-text);
+  border: 0;
+  background: transparent;
+  font-size: var(--app-font-label);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.client-backup-modal__content-options {
+  display: grid;
+  gap: var(--size-8);
+  grid-column: 1 / -1;
+}
+
+.client-backup-modal__content-options > label {
+  padding-top: var(--size-10);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.client-backup-modal__content-options label,
+.client-backup-modal__included,
+.client-backup-modal__passwords > span:last-child {
+  display: inline-flex;
+  gap: var(--size-8);
+  align-items: flex-start;
+}
+
+.client-backup-modal__included > span {
+  color: var(--color-success-text, var(--color-accent-text));
+  font-weight: 800;
+}
+
+.client-backup-modal__included > span:last-child {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: calc(var(--app-font-label) + 1px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.client-backup-modal__content-options label > span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.client-backup-modal__passwords { grid-template-columns: 1fr; }
+
+.client-backup-modal__create-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.client-backup-modal__restore-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-12);
+}
+
+.client-backup-modal__restore-head > span {
+  color: var(--color-text-secondary);
+  font-size: var(--app-font-meta);
+}
+
+@media (max-width: 640px) {
+  .client-backup-modal__selection-summary,
+  .client-backup-modal__contents { grid-template-columns: 1fr; gap: var(--size-6); }
+}
+
+.client-row-card__selection-checkbox {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  margin: 0;
+  accent-color: var(--color-accent-fill);
+}

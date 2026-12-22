@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "registry_version": 1,
+  "modules": [
+    {
+      "id": "download-pw",
+      "frontend_entries": [
+        "ui/src/features/downloads/DownloadsModule.tsx"
+      ],
+      "display_name": "Portal Downloads",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.download_pw",
+      "requires": [],
+      "source_paths": [
+        "Application/orchestrator.py",
+        "Application/returns",
+        "Application/browser_core/download_workflow.py",
+        "Application/downloads/browser_period_rules.py",
+        "Application/downloads/download_fallbacks.py",
+        "Application/downloads/gstr1_browser_jobs.py",
+        "Application/downloads/item_tracking.py",
+        "Application/downloads/request_execution.py",
+        "Application/downloads/ledger_downloads.py",
+        "Application/downloads/redownload.py",
+        "Application/sidecar/routes/download.py",
+        "Application/sidecar/routes/downloads.py",
+        "Application/sidecar/routes/progress.py"
+      ],
+      "requirements_files": [],
+      "public_selected": true
+    },
+    {
+      "id": "ledgers",
+      "frontend_entries": [
+        "ui/src/features/overview/ledger/LedgerDashboardModule.tsx"
+      ],
+      "display_name": "Ledgers",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.ledgers",
+      "requires": [
+        "download-pw"
+      ],
+      "source_paths": [
+        "Application/ledgers/cashledger",
+        "Application/ledgers/creditledger",
+        "Application/ledgers/reversalreclaim",
+        "Application/sidecar/routes/ledgers.py"
+      ],
+      "requirements_files": [],
+      "public_selected": true
+    },
+    {
+      "id": "notices-basic",
+      "frontend_entries": [
+        "ui/src/features/notices/NoticesModule.tsx",
+        "ui/src/features/notices/components/UpcomingNoticeEditor.tsx",
+        "ui/src/features/appeals/AppealsModule.tsx",
+        "ui/src/features/refund-status/RefundStatusModule.tsx"
+      ],
+      "display_name": "Notices Basic",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.notices_basic",
+      "requires": [],
+      "source_paths": [
+        "ui/src/features/notices/components/NoticeEditor.tsx",
+        "ui/src/features/notices/components/UpcomingSavedNotices.tsx",
+        "ui/src/features/notices/components/upcoming-saved-notices.css",
+        "ui/src/features/notices/useReminderSpotlight.ts",
+        "Application/notices/__init__.py",
+        "Application/notices/case_types.py",
+        "Application/notices/dashboard_data.py",
+        "Application/notices/notice_case_ids.py",
+        "Application/notices/notice_portal_list.py",
+        "Application/notices/notice_repository.py",
+        "Application/notices/notice_json_repository.py",
+        "Application/notices/notice_sync.py",
+        "Application/notices/notice_payload.py",
+        "Application/notices/appeal",
+        "Application/notices/refund_status_portal.py",
+        "Application/sidecar/notice_models.py",
+        "Application/sidecar/notice_export.py",
+        "Application/sidecar/notice_paths.py",
+        "Application/sidecar/notice_sync_jobs.py",
+        "Application/sidecar/routes/notices.py",
+        "Application/sidecar/routes/notices_portal.py",
+        "Application/sidecar/routes/appeals.py",
+        "Application/sidecar/routes/refund_status.py",
+        "Application/sidecar/routes/notices_files.py"
+      ],
+      "requirements_files": [],
+      "public_selected": true
+    },
+    {
+      "id": "notices-detailed",
+      "frontend_entries": [
+        "ui/src/features/notices/components/NoticeDetails.tsx"
+      ],
+      "display_name": "Notices Detailed",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.notices_detailed",
+      "requires": [
+        "notices-basic"
+      ],
+      "source_paths": [],
+      "requirements_files": [],
+      "public_selected": false
+    },
+    {
+      "id": "notices-ai",
+      "frontend_entries": [
+        "ui/src/features/notices/NoticesAiPanelModule.tsx",
+        "ui/src/app/settings/NoticesAiSettingsModule.tsx"
+      ],
+      "display_name": "Notices AI",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.notices_ai",
+      "requires": [
+        "notices-detailed"
+      ],
+      "source_paths": [],
+      "requirements_files": [],
+      "public_selected": false
+    },
+    {
+      "id": "local-ai",
+      "frontend_entries": [
+        "ui/src/app/settings/ChatLlmSettingsModule.tsx"
+      ],
+      "display_name": "Local AI",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.local_ai",
+      "requires": [],
+      "source_paths": [],
+      "requirements_files": [],
+      "public_selected": false
+    },
+    {
+      "id": "mcp-server",
+      "display_name": "MCP Server",
+      "version": "1.0.0",
+      "min_registry_version": 1,
+      "descriptor": "Application.modules.mcp_server",
+      "requires": [],
+      "source_paths": [
+        "Application/mcp_server",
+        "Application/sidecar/mcp_artifact_delivery.py",
+        "Application/sidecar/processing_tool_job.py",
+        "Application/sidecar/routes/mcp_tools.py",
+        "Application/sidecar/routes/mcp_purchase_inputs.py"
+      ],
+      "requirements_files": [
+        "requirements.txt"
+      ],
+      "public_selected": true
+    }
+  ]
+}

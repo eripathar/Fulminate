@@ -1,0 +1,122 @@
+name: Full - Both (Desktop + Web Server)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      variant:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check repository visibility is known
+        if: ${{ toJSON(github.event.repository.private) != 'true' && toJSON(github.event.repository.private) != 'false' }}
+        shell: pwsh
+        run: throw 'Repository visibility is unavailable; cannot decide whether to attest packages.'
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13.2'
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '26'
+      - name: Build and verify packages
+        id: package
+        shell: pwsh
+        env:
+          FULMINATE_PUBLIC_CI_BOOTSTRAP: '1'
+          BUILD_VARIANT: ${{ inputs.variant || 'Both' }}
+        run: |
+          $outputRoot = Join-Path $env:RUNNER_TEMP 'fulminate-public-build'
+          ./build/pre-alpha/build.ps1 -OutputRoot $outputRoot -BuildVariant $env:BUILD_VARIANT
+          if (-not $?) { throw 'Package build failed.' }
+      - name: Collect per-variant reports on failure
+        id: failure-reports
+        if: failure()
+        shell: pwsh
+        env:
+          BUILD_RUN_ROOT: ${{ steps.package.outputs.run_root }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:BUILD_RUN_ROOT)) {
+            Write-Host 'The build did not publish a run root; no per-run reports are available.'
+            exit 0
+          }
+          $destination = Join-Path $env:GITHUB_WORKSPACE 'public-build-reports'
+          $present = $false
+          foreach ($variant in @('Desktop', 'WebServer')) {
+            $report = Join-Path $env:BUILD_RUN_ROOT "reports/$variant/third-party-license-validation.json"
+            if (Test-Path -LiteralPath $report -PathType Leaf) {
+              $variantRoot = Join-Path $destination $variant
+              New-Item -ItemType Directory -Path $variantRoot -Force | Out-Null
+              Copy-Item -LiteralPath $report -Destination $variantRoot
+              $data = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
+              foreach ($blocker in $data.blockers) { Write-Host "${variant} license blocker: $blocker" }
+              $present = $true
+            }
+          }
+          if ($present) { Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'present=true' }
+      - name: Upload failure reports
+        if: failure() && steps.failure-reports.outputs.present == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-build-reports
+          path: public-build-reports/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify archive checksums
+        id: archives
+        shell: pwsh
+        env:
+          BUILD_RUN_ROOT: ${{ steps.package.outputs.run_root }}
+          BUILD_VARIANT: ${{ inputs.variant || 'Both' }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:BUILD_RUN_ROOT)) { throw 'Build run root was not published.' }
+          $version = (Get-Content ui/package.json -Raw | ConvertFrom-Json).version
+          $variants = if ($env:BUILD_VARIANT -eq 'Both') { @('Desktop', 'WebServer') } else { @($env:BUILD_VARIANT) }
+          $packages = Join-Path $env:BUILD_RUN_ROOT 'packages'
+          if (@(Get-ChildItem -LiteralPath $packages -File).Count -ne 2 * @($variants).Count) { throw 'Unexpected package count.' }
+          foreach ($variant in $variants) {
+            $archive = Join-Path $env:BUILD_RUN_ROOT "packages/fulminate-$($variant.ToLowerInvariant())-full-win-x64-v$(($version -replace '-alpha\.(\d+)$', 'a$1'))-prealpha.zip"
+            $checksumFile = "$archive.sha256"
+            if (-not (Test-Path -LiteralPath $archive -PathType Leaf) -or
+                -not (Test-Path -LiteralPath $checksumFile -PathType Leaf)) {
+              throw "Missing archive or checksum for $variant."
+            }
+            $line = (Get-Content -LiteralPath $checksumFile -Raw).Trim()
+            $expectedName = [regex]::Escape([IO.Path]::GetFileName($archive))
+            if ($line -notmatch "^([a-fA-F0-9]{64})  $expectedName$") {
+              throw "Invalid checksum file for $variant."
+            }
+            $expected = $Matches[1]
+            if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expected) {
+              throw "Checksum mismatch for $variant."
+            }
+          }
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "packages=$packages"
+      - name: Attest public packages
+        if: ${{ success() && toJSON(github.event.repository.private) == 'false' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ steps.archives.outputs.packages }}/*.zip
+      - name: Upload packages and checksums
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.variant && format('public-packages-{0}', inputs.variant) || 'public-packages' }}
+          path: |
+            ${{ steps.archives.outputs.packages }}/*.zip
+            ${{ steps.archives.outputs.packages }}/*.zip.sha256
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 1

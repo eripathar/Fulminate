@@ -1,0 +1,308 @@
+.purchase-status-backdrop {
+  z-index: 50;
+}
+
+.purchase-status-card {
+  position: relative;
+  width: min(100%, var(--modal-width-status));
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 4px;
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-accent-border);
+  box-shadow: var(--shadow-modal);
+}
+
+.purchase-result-backdrop.purchase-status-backdrop {
+  z-index: var(--z-modal-backdrop);
+  grid-template-rows: minmax(0, 1fr);
+  padding: var(--size-16);
+}
+
+.purchase-result-backdrop .purchase-status-card {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.purchase-status-card__result-body {
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.purchase-status-card__brand {
+  position: relative;
+  margin: 0 0 0.875rem;
+  color: var(--gold);
+  font-family: var(--font-family-title);
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  font-weight: 800;
+}
+
+.purchase-status-card__line,
+.purchase-status-card__hint,
+.purchase-status-card__path {
+  position: relative;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--font-body);
+}
+
+.purchase-status-card__hint {
+  margin-top: 0.375rem;
+}
+
+.purchase-status-card__details {
+  position: relative;
+  display: grid;
+  gap: 0.18rem;
+  margin-top: 0.45rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.purchase-status-card__details p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.purchase-status-card__timers {
+  position: relative;
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+}
+
+.purchase-status-activity {
+  position: relative;
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.purchase-status-activity summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-ui);
+  cursor: pointer;
+}
+
+.purchase-status-activity summary:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.purchase-status-activity__lines {
+  max-height: 10rem;
+  overflow-y: auto;
+  padding: 0 var(--space-2) var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-ui);
+}
+
+.purchase-status-activity__lines p {
+  margin: 0;
+  padding: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+
+.purchase-status-card__progress {
+  position: relative;
+  margin-top: 1rem;
+  height: 0.5rem;
+  border-radius: var(--app-radius-control);
+  overflow: hidden;
+  background: var(--color-surface-subtle);
+}
+
+.purchase-status-card__progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+  animation: purchase-shimmer 1.6s linear infinite;
+}
+
+.purchase-status-card__progress--determinate span {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent-fill) 72%, transparent), var(--color-accent-fill));
+  animation: none;
+}
+
+.purchase-status-card__path {
+  margin-top: 0.75rem;
+  font-family: Consolas, "Courier New", monospace;
+  word-break: break-all;
+}
+
+.purchase-status-summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: 1rem;
+}
+
+.purchase-status-summary__group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.purchase-status-summary__group h3 {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.purchase-status-summary__list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.purchase-status-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  font-size: var(--font-ui);
+}
+
+.purchase-status-summary__row span {
+  color: var(--text);
+}
+
+.purchase-status-actions {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.purchase-status-actions--running {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.purchase-button--stop-ghost {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-text);
+  background: var(--color-danger-surface);
+}
+
+.purchase-button--stop-ghost:hover:not(:disabled) {
+  border-color: var(--color-danger-border);
+  background: color-mix(in srgb, var(--color-danger-surface) 82%, var(--color-surface-overlay));
+}
+
+@keyframes purchase-shimmer {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(260%);
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .purchase-status-card {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .purchase-status-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+.purchase-status-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4);
+  margin-left: var(--size-8);
+  color: var(--color-warning-text);
+  cursor: help;
+  vertical-align: middle;
+}
+
+.purchase-status-warning svg { width: 18px; height: 18px; }
+.purchase-status-warning span { color: var(--color-text-secondary); font-size: var(--app-font-body); font-weight: normal; }
+
+.reco-result-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.purchase-button.reco-result-logs-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--control-height-large);
+  block-size: var(--control-height-large);
+  padding: 0;
+  color: var(--color-accent-text);
+}
+
+.reco-result-logs__label {
+  display: block;
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.reco-result-logs__text {
+  display: block;
+  inline-size: 100%;
+  block-size: min(10rem, 38dvh);
+  padding: var(--space-2);
+  resize: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.reco-result-logs__feedback {
+  margin-inline-end: auto;
+  color: var(--color-text-secondary);
+}
+
+.reco-result-logs__feedback ~ .purchase-button {
+  min-block-size: var(--control-height-large);
+}
+
+.annual-itc-comparison {
+  margin-top: 1rem;
+}
+
+.annual-itc-comparison__amount {
+  white-space: nowrap;
+}
+
+.annual-itc-comparison__status strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4);
+}
+
+.annual-itc-comparison__status strong svg {
+  width: 16px;
+  height: 16px;
+}
+
+.annual-itc-comparison__status--match strong {
+  color: var(--color-success-text);
+}
+
+.annual-itc-comparison__status--mismatch strong {
+  color: var(--color-danger-text);
+}

@@ -1,0 +1,169 @@
+name: Public source checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13.2'
+      - name: Run public release source preflight
+        shell: pwsh
+        run: |
+          $catalog = Get-Content Application/modules/catalog.json -Raw | ConvertFrom-Json
+          $selected = @($catalog.modules | Where-Object public_selected | ForEach-Object id)
+          if (-not $selected.Count) { throw 'No selected public modules.' }
+          python -B -E devscripts/release_preflight.py --root . ('--modules=' + ($selected -join ','))
+          if ($LASTEXITCODE -ne 0) { throw 'Public release source preflight failed.' }
+      - name: Install public dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+      - name: Check dependency metadata and Python syntax
+        run: |
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m compileall -q Application Incometax
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify application resources
+        run: python -m Application.resource_verification --source .
+      - name: Verify selected module descriptors and routers
+        run: |
+          @'
+          import json
+          from pathlib import Path
+          from Application.modules.registry import ModuleRegistry
+
+          catalog = json.loads(Path('Application/modules/catalog.json').read_text(encoding='utf-8'))
+          selected = [entry['id'] for entry in catalog['modules'] if entry.get('public_selected')]
+          if not selected:
+              raise SystemExit('No public modules were selected in the exported catalog')
+          registry = ModuleRegistry(packaged=False)
+          for module_id in selected:
+              if not registry.has_module(module_id):
+                  raise SystemExit(f'Selected module unavailable: {module_id}')
+              registry.load_routers(module_id)
+              if not registry.has_module(module_id):
+                  raise SystemExit(f'Selected module failed to load: {module_id}')
+          print('Selected public module descriptors and routers loaded:', ', '.join(selected))
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check isolated first-run setup
+        shell: pwsh
+        env:
+          FULMINATE_PUBLIC_CI_BOOTSTRAP: '1'
+        run: |
+          @'
+          import os, tempfile, traceback
+          from pathlib import Path
+          from Application.storage_setup import StorageState
+          root = Path(tempfile.mkdtemp(prefix='fulminate-storage-check-', dir=os.environ['RUNNER_TEMP']))
+          app, storage = root / 'app', root / 'storage'
+          app.mkdir()
+          storage.mkdir()
+          try:
+              StorageState(app).select(str(storage), False)
+          except Exception as exc:
+              frames = traceback.extract_tb(exc.__traceback__)
+              print('Storage preflight exception:', type(exc).__name__)
+              for frame in frames:
+                  print('Storage preflight frame:', Path(frame.filename).name, frame.name, frame.lineno)
+              if any(Path(frame.filename).name == 'storage_permissions.py' for frame in frames):
+                  import ctypes, csv, re, subprocess
+                  from ctypes import wintypes
+                  advapi = ctypes.WinDLL('advapi32', use_last_error=True)
+                  kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+                  get_info = advapi.GetNamedSecurityInfoW
+                  get_info.argtypes = [wintypes.LPWSTR, ctypes.c_int, wintypes.DWORD, ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+                  stringify = advapi.ConvertSecurityDescriptorToStringSecurityDescriptorW
+                  stringify.argtypes = [ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p]
+                  sid_to_ptr = advapi.ConvertStringSidToSidW
+                  sid_to_ptr.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_void_p)]
+                  equal_sid = advapi.EqualSid
+                  equal_sid.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+                  kernel.LocalFree.argtypes = [ctypes.c_void_p]
+                  descriptor, acl, output = ctypes.c_void_p(), ctypes.c_void_p(), ctypes.c_void_p()
+                  try:
+                      if get_info(str(storage / 'app_data'), 1, 4, None, None, ctypes.byref(acl), None, ctypes.byref(descriptor)) == 0 and stringify(descriptor, 1, 4, ctypes.byref(output), None):
+                          value = ctypes.wstring_at(output)
+                          prefix = re.match(r'^D:([A-Z]*)', value)
+                          entries = re.findall(r'\(([^()]*)\)', value)
+                          user = list(csv.reader(subprocess.run(['whoami', '/user', '/fo', 'csv', '/nh'], check=True, capture_output=True, text=True).stdout.splitlines()))[0][1]
+                          print('Storage descriptor flags:', prefix.group(1) if prefix else 'unrecognized', 'entries:', len(entries))
+                          for entry in entries:
+                              fields = entry.split(';')
+                              if len(fields) == 6:
+                                  actual_sid, expected_sid = ctypes.c_void_p(), ctypes.c_void_p()
+                                  try:
+                                      actual_ok = bool(sid_to_ptr(fields[5], ctypes.byref(actual_sid)))
+                                      expected_ok = bool(sid_to_ptr(user, ctypes.byref(expected_sid)))
+                                      same_user = actual_ok and expected_ok and bool(equal_sid(actual_sid, expected_sid))
+                                      print('Storage ACE:', 'type=' + (fields[0] if fields[0] in {'A', 'D'} else 'other'), 'flags=' + (fields[1] if re.fullmatch(r'[A-Z]*', fields[1]) else 'other'), 'rights=' + (fields[2] if fields[2] in {'FA', 'GA'} else 'other'), 'sid_resolved=' + str(actual_ok and expected_ok), 'same_user=' + str(same_user))
+                                  finally:
+                                      for ptr in (actual_sid, expected_sid):
+                                          if ptr: kernel.LocalFree(ptr)
+                  finally:
+                      for ptr in (output, descriptor):
+                          if ptr: kernel.LocalFree(ptr)
+              raise SystemExit(1)
+          print('Storage preflight passed')
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated storage preflight failed.' }
+          $catalog = Get-Content Application/modules/catalog.json -Raw | ConvertFrom-Json
+          $modules = @($catalog.modules | Where-Object { $_.public_selected } | ForEach-Object {
+            @{ id = $_.id; version = $_.version; min_registry_version = $_.min_registry_version }
+          })
+          @{ schema_version = 1; registry_version = 1; selection_schema_version = 2; modules = $modules } |
+            ConvertTo-Json -Depth 8 | Set-Content module-manifest.json -Encoding utf8
+          $StageRoot = (Get-Location).Path
+          $PythonExe = (Get-Command python).Source
+          $BundledSitePackages = & python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])"
+          . ./build/pre-alpha/stage-verification.ps1
+          . ./build/pre-alpha/public-ci-bootstrap.ps1
+          Initialize-PublicCiVerification
+
+  frontend-and-rust:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: ui
+        run: npm ci
+      - name: Build both frontend modes
+        working-directory: ui
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build:local
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check Purchase Reco frontend
+        working-directory: ui
+        run: |
+          npx --no-install tsc -p tsconfig.app.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npx --no-install vite build --config vite.reco.config.ts --mode reco
+      - name: Check Windows shell
+        run: cargo check --locked --manifest-path windows/src-tauri/Cargo.toml

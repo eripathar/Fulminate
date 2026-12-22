@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fulminate"
+version = "0.63.0a0"
+description = "Local GST purchase register and GSTR-2B reconciliation"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pragadisan" }]
+keywords = [
+    "gst", "gstr-2b", "gstr2b", "itc", "reconciliation",
+    "purchase-register", "tally", "india", "excel", "cli",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+    "Natural Language :: English",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "defusedxml",
+    "loguru==0.7.3",
+    "openpyxl>=3.1.3,<4",
+    "pandas>=2.0",
+    "psutil",
+    "pydantic>=2.9,<3",
+    "rapidfuzz>=3.0",
+    "xlrd>=2.0.1,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/eripathar/Fulminate"
+Repository = "https://github.com/eripathar/Fulminate"
+Issues = "https://github.com/eripathar/Fulminate/issues"
+Changelog = "https://github.com/eripathar/Fulminate/releases"
+
+[project.scripts]
+fulminate = "fulminate.__main__:main"
+
+# Build from the app's canonical Python sources. The explicit list keeps the
+# sidecar, connector, portal, and other app features out of the wheel.
+[tool.setuptools]
+include-package-data = false
+packages = ["fulminate"]
+
+[tool.setuptools.package-data]
+fulminate = ["RECO_SKILL.md"]
+
+[tool.fulminate-skill]
+# Build-time source for the approved pure-Python launcher helper.
+helper-requirement = "packaging==26.3"

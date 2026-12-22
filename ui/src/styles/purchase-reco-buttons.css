@@ -1,0 +1,91 @@
+.purchase-page,
+.purchase-modal,
+.purchase-status-card {
+  --purchase-btn-radius: 4px;
+  --purchase-btn-border: var(--color-border);
+  --purchase-btn-ghost-bg: var(--color-surface-subtle);
+  --purchase-btn-ghost-bg-hover: var(--color-surface-hover);
+  --purchase-btn-ghost-border-hover: var(--color-accent-border);
+  --purchase-btn-primary-bg: var(--color-accent-fill);
+  --purchase-btn-primary-bg-hover: var(--color-accent-border);
+  --purchase-btn-primary-bg-active: var(--color-accent-fill);
+}
+
+.purchase-button,
+.purchase-text-button,
+.purchase-upload-card,
+.purchase-template-bar,
+.purchase-modal__close {
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+}
+
+.purchase-button {
+  border-radius: var(--purchase-btn-radius);
+  padding: 0.625rem 0.85rem;
+  font-size: calc(var(--font-ui) * 0.92);
+  font-weight: 700;
+  border: 1px solid var(--purchase-btn-border);
+}
+
+.purchase-button--primary {
+  color: var(--color-on-accent);
+  background: var(--purchase-btn-primary-bg);
+  box-shadow: var(--shadow-raised);
+}
+
+.purchase-button--ghost {
+  color: var(--text);
+  background: var(--purchase-btn-ghost-bg);
+  backdrop-filter: blur(18px);
+}
+
+.purchase-button--small {
+  padding: 0.425rem 0.75rem;
+  font-size: calc(var(--font-ui) * 0.9);
+}
+
+.purchase-button:hover,
+.purchase-text-button:hover,
+.purchase-upload-card:hover {
+  transform: translateY(-1px);
+}
+
+.purchase-button--ghost:hover:not(:disabled) {
+  color: var(--color-accent-text);
+  border-color: var(--purchase-btn-ghost-border-hover);
+  background: var(--purchase-btn-ghost-bg-hover);
+}
+
+.purchase-button--ghost:active:not(:disabled) {
+  transform: translateY(0);
+  background: var(--color-surface-pressed);
+  border-color: var(--color-accent-border);
+}
+
+.purchase-button--primary:hover:not(:disabled) {
+  background: var(--purchase-btn-primary-bg-hover);
+}
+
+.purchase-button--primary:active:not(:disabled) {
+  transform: translateY(0);
+  background: var(--purchase-btn-primary-bg-active);
+}
+
+.purchase-button:disabled,
+.purchase-upload-card:disabled {
+  opacity: 0.55;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.purchase-button--primary:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-control-disabled-bg);
+  border-color: var(--color-border-subtle);
+}

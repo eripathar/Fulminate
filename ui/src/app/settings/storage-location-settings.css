@@ -1,0 +1,19 @@
+.storage-location-settings .unified-settings-row > span {
+  min-width: 0;
+}
+
+.storage-location-settings__path {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.storage-location-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8);
+}
+
+.storage-location-settings__actions .pill-button {
+  min-height: var(--control-height-large);
+}

@@ -1,0 +1,102 @@
+.purchase-input-stack {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.purchase-input-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.purchase-input-actions .purchase-button {
+  flex: 0 0 auto;
+  min-width: 6.2rem;
+}
+
+.purchase-input-actions .purchase-button:first-child,
+.purchase-input-actions .purchase-button:nth-child(2) {
+  flex: 1 1 5.4rem;
+}
+
+.purchase-input-actions .purchase-button:last-child {
+  flex: 1 1 10rem;
+}
+
+.purchase-input-actions--with-column-mappings .purchase-button--icon-only:last-child {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 44px;
+  justify-content: center;
+  min-width: 44px;
+  padding-inline: 0;
+}
+
+.preco-tally {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.preco-tally__stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.preco-tally .preco-basic__check .ui-check__input {
+  appearance: none;
+  position: relative;
+  border: 1px solid var(--color-control-border);
+  border-radius: 3px;
+  background: var(--color-control-bg);
+}
+
+.preco-tally .preco-basic__check .ui-check__input:checked {
+  border-color: var(--ui-check-accent);
+  background: var(--ui-check-accent);
+}
+
+.preco-tally .preco-basic__check .ui-check__input:checked::after {
+  content: "";
+  position: absolute;
+  top: 0.08rem;
+  left: 0.3rem;
+  width: 0.28rem;
+  height: 0.52rem;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.preco-tally .preco-basic__check .ui-check__input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.preco-tally__status {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 30rem) {
+  .purchase-input-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .purchase-input-actions .purchase-button {
+    width: 100%;
+    flex-basis: auto;
+    min-width: 0;
+  }
+
+  .purchase-input-actions .purchase-button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .purchase-input-actions--with-column-mappings .purchase-button--icon-only:last-child {
+    grid-column: auto;
+    width: 44px;
+  }
+}

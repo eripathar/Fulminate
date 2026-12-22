@@ -1,0 +1,16 @@
+{
+  "name": "fulminate",
+  "owner": {
+    "name": "Fulminate"
+  },
+  "description": "Fulminate GST plugins. Each plugin has its own folder under plugins/ and installs on its own.",
+  "plugins": [
+    {
+      "name": "fulminate-reco",
+      "source": "./plugins/fulminate-reco",
+      "strict": false,
+      "version": "0.63.0-alpha.0",
+      "description": "Offline GST purchase register and GSTR-2B reconciliation with reviewed Excel output."
+    }
+  ]
+}

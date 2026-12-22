@@ -1,0 +1,98 @@
+﻿.client-selection-page {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.client-selection-page__panel-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 48.5rem);
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+  justify-content: center;
+}
+
+:root[data-theme] .client-selection-page .glass-panel--large {
+  display: flex;
+  flex-direction: column;
+  width: 37.75rem;
+  max-width: min(100%, 37.75rem);
+  flex: 0 1 37.75rem;
+  min-width: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding: 1rem 0.9rem 0.85rem;
+  overflow: hidden;
+  border-radius: var(--app-radius-control);
+  background: var(--ui-glass-bg);
+  border-color: var(--ui-glass-border);
+  box-shadow: var(--ui-glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(1.08);
+  backdrop-filter: blur(28px) saturate(1.08);
+}
+
+:root[data-theme] .client-selection-page .glass-panel--large::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ui-glass-highlight);
+  border-radius: inherit;
+  content: "";
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .client-selection-page .glass-panel--large::after {
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .client-selection-page .glass-panel--large,
+  :root[data-respect-system-motion="true"] .client-selection-page .pill-button,
+  :root[data-respect-system-motion="true"] .client-selection-page .client-row-card {
+    animation: none;
+    transition: none;
+  }
+
+  :root[data-respect-system-motion="true"] .client-selection-page :is(.pill-button:hover, .client-row-card:hover) {
+    transform: none;
+  }
+}
+
+.client-selection-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0 0.15rem 0.65rem;
+}
+
+.client-selection-page__header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.client-selection-page__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.15rem, 1rem + 0.65vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+

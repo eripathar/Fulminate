@@ -1,0 +1,105 @@
+﻿.dashboard-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.dashboard-list__row--action:hover,
+.dashboard-list__row--ledger:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 198, 55, 0.16);
+}
+
+.dashboard-list__row--action:hover {
+  cursor: pointer;
+}
+
+.dashboard-list__row--status {
+  align-items: flex-start;
+}
+
+.dashboard-list__row--inactive {
+  opacity: 0.82;
+  cursor: default;
+}
+
+.dashboard-list__row--inactive:hover {
+  transform: none;
+}
+
+.dashboard-list__label-group {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dashboard-list__label-group input {
+  margin: 0;
+}
+
+.dashboard-list__status {
+  color: var(--text-soft);
+  font-size: var(--font-ui);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height-standard);
+  padding: 0 var(--space-3);
+  border-radius: var(--app-radius-control);
+  border: 1px solid rgba(110, 132, 163, 0.24);
+  color: var(--text-soft);
+  background: rgba(49, 53, 60, 0.28);
+  font-size: var(--font-meta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-pill--warn {
+  border-color: rgba(242, 204, 0, 0.3);
+  color: var(--amber);
+}
+
+.status-pill--ok {
+  border-color: rgba(76, 175, 80, 0.35);
+  color: #7ee787;
+}
+
+.ledger-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: var(--control-height-standard);
+  height: var(--control-height-standard);
+  border-radius: var(--app-radius-control);
+  padding: 0 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ledger-badge--gold {
+  color: #1b1710;
+  background: rgba(242, 204, 0, 0.92);
+}
+
+.ledger-badge--amber {
+  color: #1b1710;
+  background: rgba(226, 170, 0, 0.9);
+}
+
+.ledger-badge--blue {
+  color: #0f1825;
+  background: rgba(159, 184, 220, 0.92);
+}
+
+

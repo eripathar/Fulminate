@@ -1,0 +1,125 @@
+﻿.downloads-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 70rem) {
+  .downloads-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .downloads-action-bar {
+    right: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+@media (max-width: 48rem) {
+  .downloads-matrix-shell,
+  .downloads-table-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .downloads-swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--text-12);
+    font-weight: 700;
+  }
+
+  .downloads-swipe-hint svg {
+    color: var(--color-text-secondary);
+    flex: 0 0 auto;
+  }
+
+  .downloads-table.downloads-table {
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+  }
+
+  .downloads-table.downloads-table .downloads-table__col--report {
+    width: auto;
+  }
+
+  .downloads-table.downloads-table :is(.downloads-subhead, .downloads-cell, .downloads-fy-row__cell) {
+    width: auto;
+    min-width: var(--control-height-large);
+    max-width: none;
+  }
+
+  .downloads-table thead tr:first-child > th:first-child,
+  .downloads-table tbody td:first-child {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 0 var(--color-border), 10px 0 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .downloads-table thead tr:first-child > th:first-child {
+    z-index: 8;
+  }
+
+  .downloads-table tbody td:first-child {
+    z-index: 4;
+  }
+
+  .downloads-month-row td:first-child {
+    background: var(--color-surface);
+  }
+
+  .downloads-month-row--hovered td:first-child {
+    background: var(--color-surface-hover);
+  }
+
+  .downloads-fy-row td:first-child {
+    background: var(--color-surface-raised);
+  }
+
+  .downloads-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .downloads-toolbar__actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .downloads-action-bar__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .downloads-action-bar .downloads-action-button--toggle {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .downloads-action-bar .downloads-primary-button {
+    grid-column: 2;
+  }
+
+  .downloads-action-bar .ghost-button.downloads-action-button--open-folder {
+    display: none;
+  }
+
+  .downloads-action-bar {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin-top: var(--space-3);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .downloads-modal__stats {
+    grid-template-columns: 1fr;
+  }
+}
+

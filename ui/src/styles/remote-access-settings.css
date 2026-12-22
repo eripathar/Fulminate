@@ -1,0 +1,74 @@
+.remote-access-settings {
+  color: var(--color-text-primary);
+  font-size: var(--text-14);
+}
+.remote-access-settings.unified-settings-group { margin-top: calc(-1 * var(--size-10)); padding-top: var(--size-8); }
+.remote-access-settings__header,
+.remote-access-settings__lan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-12);
+  min-height: var(--control-height-large);
+}
+.remote-access-settings strong { font-size: var(--text-15); font-weight: 600; }
+.remote-access-settings__header-actions { display: flex; align-items: center; gap: var(--size-8); flex-shrink: 0; }
+.remote-access-settings__header-actions .unified-settings-action { width: 84px; min-width: 84px; padding-inline: var(--size-8); }
+.remote-access-settings__hint { display: block; margin-bottom: var(--size-8); }
+.remote-access-settings__header-status { display: inline-flex; align-items: center; gap: var(--size-8); }
+.remote-access-settings__header-status svg { color: var(--color-success-text); }
+.remote-access-settings__expand { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.remote-access-settings__expand:hover { background: var(--color-surface-subtle); }
+.remote-access-settings__expand:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+.remote-access-settings__chevron--open { transform: rotate(180deg); }
+.remote-access-settings #remote-access-controls:not([hidden]) { border-top: 1px solid var(--color-border-subtle); padding-top: var(--size-12); }
+.remote-access-settings :is(.remote-access-settings__provider, .remote-access-settings__field) strong { color: var(--color-text-muted); font-size: var(--text-13); font-weight: 400; }
+.remote-access-settings small,
+.remote-access-settings__status {
+  color: var(--color-text-muted);
+  font-size: var(--text-13);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.remote-access-settings__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8);
+  min-height: var(--control-height-large);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.remote-access-settings__toggle:has(:disabled) { color: var(--color-text-muted); cursor: not-allowed; }
+.remote-access-settings__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--size-12); }
+.remote-access-settings__provider { display: grid; min-width: 0; gap: var(--size-4); margin-top: var(--size-4); }
+.remote-access-settings__field { display: grid; gap: var(--size-4); margin-top: var(--size-8); }
+.remote-access-settings__address { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--size-8); }
+.remote-access-settings__link { display: block; min-width: 0; overflow-wrap: anywhere; color: var(--color-text-primary); text-underline-offset: 3px; }
+.remote-access-settings :is(input:not([type="checkbox"]), select) {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--control-height-large);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--app-radius-control);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  padding: var(--size-8) var(--size-10);
+  font: inherit;
+}
+.remote-access-settings input:not([type="checkbox"]) { width: 100%; }
+.remote-access-settings select { max-width: 100%; width: 100%; }
+.remote-access-settings :is(input, select):disabled { cursor: not-allowed; }
+.remote-access-settings select option:disabled { color: var(--color-text-muted); }
+.remote-access-settings__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--size-8); margin-top: var(--size-20); padding-top: var(--size-12); border-top: 1px solid var(--color-border-subtle); }
+.remote-access-settings__actions { display: flex; flex-wrap: wrap; gap: var(--size-8); justify-content: flex-end; margin-left: auto; }
+.remote-access-settings__actions .unified-settings-action, .remote-access-settings__address .unified-settings-action { width: auto; }
+.remote-access-settings .unified-settings-action { min-height: var(--control-height-large); border-radius: var(--app-radius-control); }
+.remote-access-settings .remote-access-settings__disable:not(:disabled) { color: var(--color-danger-text); border-color: var(--color-danger-border); }
+.remote-access-settings__status { margin: var(--size-8) 0; }
+.remote-access-settings__status:empty { display: none; }
+.remote-access-settings__lan { border-top: 1px solid var(--color-border-subtle); padding: var(--size-8) 0; color: var(--color-text-muted); }
+.remote-access-settings__lan strong { color: var(--color-text-muted); }
+@media (max-width: 700px) {
+  .remote-access-settings__choices { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .remote-access-settings select { width: 100%; }
+}

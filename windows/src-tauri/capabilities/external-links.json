@@ -1,0 +1,17 @@
+{
+  "identifier": "main-external-links",
+  "description": "Lets the main window open only the app's known external links in the default browser",
+  "windows": ["main"],
+  "permissions": [
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://github.com/eripathar/Fulminate" },
+        { "url": "https://github.com/eripathar/Fulminate/releases" },
+        { "url": "https://ollama.com/download/windows" },
+        { "url": "https://calendar.google.com/calendar/render?*" },
+        { "url": "https://outlook.office.com/calendar/0/deeplink/compose?*" }
+      ]
+    }
+  ]
+}

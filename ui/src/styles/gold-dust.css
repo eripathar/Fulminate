@@ -1,0 +1,119 @@
+.gold-dust {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gold-dust__atmosphere,
+.gold-dust__center,
+.gold-dust__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.gold-dust__atmosphere {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(184, 134, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 20% 30%, rgba(64, 115, 158, 0.05) 0%, transparent 40%),
+    linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+  filter: blur(80px);
+}
+
+.gold-dust__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gold-dust__pulse {
+  width: min(50vw, 32rem);
+  height: min(50vw, 32rem);
+  border-radius: 999px;
+  opacity: 0.4;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 70%);
+  animation: gold-dust-pulse 12s infinite ease-in-out;
+}
+
+.gold-dust__canvas {
+  z-index: 1;
+}
+
+.gold-dust__box {
+  position: relative;
+  width: min(80%, 31.25rem);
+  height: min(30vh, 16rem);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 198, 55, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  animation: gold-dust-box-fade 3s ease-out forwards;
+}
+
+.gold-dust__box-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gold-dust--workspace {
+  inset: 0;
+}
+
+.gold-dust--client-page {
+  inset: 0;
+}
+
+.gold-dust--client-panel {
+  inset: -1.5rem -1.5rem -1.25rem -1.5rem;
+}
+
+@keyframes gold-dust-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes gold-dust-box-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:root[data-smoother-transitions="false"] .gold-dust__pulse {
+  animation: none;
+  opacity: 0.36;
+}
+
+:root[data-smoother-transitions="false"] .gold-dust__box {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-respect-system-motion="true"] .gold-dust__pulse {
+    animation: none;
+    opacity: 0.36;
+  }
+
+  :root[data-respect-system-motion="true"] .gold-dust__box {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

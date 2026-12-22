@@ -1,0 +1,236 @@
+.landing-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.period-switcher {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  border-radius: 1.25rem;
+  background: rgba(14, 18, 25, 0.78);
+  border: 1px solid rgba(77, 70, 53, 0.18);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(22px);
+}
+
+.period-switcher__segment {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.625rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-lg);
+  background: rgba(22, 26, 35, 0.88);
+  border: 1px solid rgba(77, 70, 53, 0.14);
+  transition: opacity var(--transition), transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.period-switcher__chip {
+  border: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(214, 227, 246, 0.74);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.period-switcher__chip:hover {
+  background: rgba(255, 198, 55, 0.08);
+}
+
+.period-switcher__chip:active {
+  transform: scale(0.97);
+}
+
+.period-switcher__chip--active {
+  background: rgba(255, 198, 55, 0.14);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(255, 198, 55, 0.18);
+}
+
+.period-switcher__segment--ghosted {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.period-switcher__segment--custom {
+  gap: var(--space-3);
+  min-width: 14rem;
+}
+
+.period-switcher__segment--active {
+  border-color: rgba(255, 198, 55, 0.3);
+  box-shadow: 0 0 0 1px rgba(255, 198, 55, 0.08), 0 12px 24px rgba(250, 189, 0, 0.08);
+}
+
+.period-switcher[data-sync-pulse="1"] .period-switcher__segment--custom {
+  border-color: rgba(255, 198, 55, 0.3);
+  box-shadow: 0 0 0 1px rgba(255, 198, 55, 0.08), 0 10px 22px rgba(250, 189, 0, 0.1);
+}
+
+.period-switcher__icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  border-radius: 4px;
+  color: var(--gold);
+  transition: color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.period-switcher__icon-button:hover {
+  background: rgba(255, 198, 55, 0.08);
+}
+
+.period-switcher__icon-button:active {
+  transform: scale(0.96);
+}
+
+.period-switcher__value {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.period-switcher__value--compact {
+  color: rgba(214, 227, 246, 0.92);
+  font-size: 0.9rem;
+}
+
+.period-switcher__stack {
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  min-width: 5rem;
+}
+
+.period-switcher__caption {
+  color: rgba(208, 197, 175, 0.42);
+  font-size: var(--font-meta);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.period-switcher__input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.period-switcher__input,
+.period-switcher__select {
+  appearance: none;
+}
+
+.period-switcher__select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.period-switcher__input::placeholder {
+  color: rgba(208, 197, 175, 0.28);
+}
+
+.period-switcher__input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(77%) sepia(50%) saturate(605%) hue-rotate(356deg) brightness(100%) contrast(96%);
+}
+
+.period-switcher__arrow {
+  color: rgba(208, 197, 175, 0.36);
+  flex-shrink: 0;
+}
+
+.workspace-topbar__actions .period-switcher {
+  max-width: min(100%, 40rem);
+}
+
+@media (max-width: 80rem) {
+  .period-switcher {
+    gap: var(--space-2);
+    padding: 0.375rem;
+  }
+
+  .period-switcher__segment {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+  }
+
+  .period-switcher__segment--custom {
+    min-width: 14.5rem;
+  }
+}
+
+@media (max-width: 67.5rem) {
+  .landing-topbar,
+  .workspace-topbar {
+    align-items: flex-start;
+  }
+
+  .landing-topbar__actions,
+  .workspace-topbar__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .period-switcher {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .period-switcher__segment {
+    flex: 1 1 10rem;
+  }
+
+  .period-switcher__segment--custom {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .period-switcher {
+    gap: 0.375rem;
+  }
+
+  .period-switcher__segment {
+    gap: var(--space-2-5);
+    flex: 1 1 100%;
+  }
+
+  .period-switcher__stack {
+    justify-items: start;
+  }
+
+  .period-switcher__segment--custom {
+    flex-wrap: wrap;
+  }
+
+  .period-switcher__arrow {
+    display: none;
+  }
+}

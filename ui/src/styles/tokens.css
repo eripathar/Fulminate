@@ -1,0 +1,72 @@
+:root {
+  --text-9: 9px;
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-68: 68px;
+
+  --size-4: 4px;
+  --size-6: 6px;
+  --size-8: 8px;
+  --size-10: 10px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-20: 20px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-48: 48px;
+  --size-64: 64px;
+  --size-80: 80px;
+
+  --app-font-meta: var(--text-12);
+  --app-font-label: var(--text-14);
+  --app-font-ui: var(--text-14);
+  --app-font-body: var(--text-14);
+  --app-font-heading: var(--text-18);
+  --app-font-heading-lg: var(--text-20);
+  --app-font-page-title: var(--text-24);
+
+  --app-font-table: var(--text-13);
+  --app-font-table-compact: var(--text-13);
+  --app-font-table-header: var(--text-12);
+
+  --legacy-radius-xl: 12px;
+  --legacy-radius-lg: 8px;
+  --legacy-radius-md: 8px;
+
+  --app-radius-control: 4px;
+  --app-radius-card: 8px;
+  --app-radius-modal: 8px;
+
+  --control-height-compact: 28px;
+  --control-height-standard: 32px;
+  --control-height-comfortable: 40px;
+  --control-height-large: 44px;
+
+  --app-page-padding-current: 12px;
+  --app-page-padding-compact: 12px;
+  --app-card-padding-current: 12px;
+  --app-modal-padding-current: 12px;
+  --app-modal-padding-comfortable: 24px;
+
+  --modal-width-settings: 384px;
+  --modal-width-client: 416px;
+  --modal-width-prologue: 480px;
+  --modal-width-standard: 544px;
+  --modal-width-status: 580px;
+  --modal-width-conflict: 672px;
+  --modal-width-narrow: 760px;
+  --modal-width-large: 980px;
+  --modal-width-wide: 1120px;
+  --z-modal-backdrop: 1500;
+}

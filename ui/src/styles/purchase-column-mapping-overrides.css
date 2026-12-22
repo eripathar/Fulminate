@@ -1,0 +1,98 @@
+/* Keep every mapping destination visually distinct in the dense Stitch layout. */
+.column-stitch-table th button {
+  color: inherit;
+  cursor: pointer;
+}
+
+.column-stitch-rows {
+  gap: 8px;
+}
+
+.column-stitch-row {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-subtle);
+}
+
+.column-stitch-row:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface-hover);
+}
+
+.column-stitch-row:focus-within {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 0 1px var(--color-accent-border);
+}
+
+/* Keep the dialog compact around the title, mapping area, and actions. */
+.column-stitch-header {
+  padding: 22px 28px 8px;
+}
+
+.column-stitch-toolbar {
+  margin-top: 20px;
+}
+
+.column-stitch-token select {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-accent-text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.column-stitch-token:focus-within {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.column-stitch-token select:disabled {
+  cursor: not-allowed;
+}
+
+.column-stitch-body {
+  padding: 18px 28px;
+}
+
+.column-stitch-footer {
+  padding: 16px 28px;
+}
+
+/* Keep the header and actions fixed while the mapping area absorbs zoomed content. */
+.column-stitch-modal {
+  max-height: 72vh;
+}
+
+.column-stitch-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.column-stitch-mapping {
+  height: auto;
+  overflow: visible;
+}
+
+.column-stitch-row > span:first-child em {
+  margin-left: auto;
+}
+
+.column-stitch-headings,
+.column-stitch-row {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  column-gap: 12px;
+}
+
+.column-stitch-headings {
+  margin-top: 18px;
+  padding-top: 0;
+  padding-bottom: 0;
+  background: transparent;
+}
+
+.column-stitch-headings > span {
+  text-align: center;
+}

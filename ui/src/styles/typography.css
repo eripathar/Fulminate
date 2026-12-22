@@ -1,0 +1,76 @@
+:root {
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-family-ui: "Inter", system-ui, sans-serif;
+  --font-family-title: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+.u-mono-code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.u-tabular-nums,
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+body,
+table,
+th,
+td,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-family-ui);
+}
+
+h1,
+h2,
+h3,
+.workspace-topbar__title,
+.page-header__title,
+.client-selection-page__title,
+.reco-page__title,
+.reco-kind-card__title,
+.client-inline-credentials__title,
+.client-modal__title,
+.dashboard-summary__title,
+.dashboard-panel__title,
+.purchase-topbar-quick-select__title,
+.purchase-pass2-head__title,
+.topbar-range-selector__title,
+.landing-topbar__brand,
+.landing-footer__brand,
+.startup-gate__brand,
+.startup-gate__title,
+.purchase-status-card__brand,
+.downloads-toolbar__brand {
+  font-family: var(--font-family-title);
+}
+
+.landing-footer__meta,
+.landing-footer__links a,
+.section-label-row__label,
+.client-row-card__meta,
+.dashboard-panel__tiny-note {
+  font-family: var(--font-family-ui);
+}
+
+.lucide {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 1.9;
+  flex-shrink: 0;
+}
+
+.dashboard-panel__title .lucide {
+  color: var(--gold);
+}
+
+.period-switcher__arrow .lucide,
+.search-field__icon .lucide,
+.client-row-card__chevron .lucide {
+  width: 1rem;
+  height: 1rem;
+}

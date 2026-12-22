@@ -1,0 +1,55 @@
+.downloads-queue-failures {
+  gap: 0.85rem;
+}
+
+.downloads-queue-failure-card {
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255, 107, 107, 0.14);
+  border-radius: 0.95rem;
+  background:
+    linear-gradient(180deg, rgba(91, 33, 41, 0.72), rgba(57, 23, 30, 0.8)),
+    rgba(255, 107, 107, 0.08);
+}
+
+.downloads-queue-failure-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.downloads-queue-failure-card__header strong {
+  color: #ffe3e3;
+  line-height: 1.45;
+}
+
+.downloads-queue-failure-card__header span {
+  flex: 0 0 auto;
+  color: rgba(255, 223, 223, 0.72);
+  font-family: var(--font-family-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.downloads-queue-failure-card__detail,
+.downloads-queue-failure-card__items {
+  margin: 0.45rem 0 0;
+  color: rgba(255, 232, 232, 0.84);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.downloads-queue-failure-card__items {
+  color: rgba(255, 240, 240, 0.92);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.8rem;
+  word-break: break-word;
+}
+
+@media (max-width: 48rem) {
+  .downloads-queue-failure-card__header {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,1 @@
+"""Fulminate application package."""

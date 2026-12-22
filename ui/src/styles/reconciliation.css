@@ -1,0 +1,155 @@
+.reco-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.reco-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.reco-page__header-copy {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: end;
+}
+
+.reco-page__eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.reco-page__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.reco-page__meta {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--font-body);
+}
+
+.reco-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 26.25rem) minmax(20rem, 1fr);
+  gap: 1.25rem;
+}
+
+.reco-panel {
+  padding: 1.25rem;
+}
+
+.reco-panel--result {
+  min-height: 23.75rem;
+}
+
+.reco-status-placeholder {
+  display: grid;
+  min-height: 3.75rem;
+  place-items: center;
+  text-align: center;
+}
+
+.reco-panel__header {
+  margin-bottom: 1rem;
+}
+
+.reco-kind-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reco-kind-card {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1rem;
+  border-radius: 4px;
+  text-align: left;
+  color: var(--text);
+  background: rgba(38, 42, 49, 0.26);
+  border: 1px solid rgba(77, 70, 53, 0.14);
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.reco-kind-card:hover {
+  border-color: rgba(255, 198, 55, 0.28);
+}
+
+.reco-kind-card--active {
+  border-color: rgba(255, 198, 55, 0.4);
+  background:
+    linear-gradient(180deg, rgba(255, 198, 55, 0.18), rgba(255, 198, 55, 0.1)),
+    rgba(26, 31, 41, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(255, 198, 55, 0.12);
+}
+
+.reco-kind-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reco-kind-card__meta {
+  color: rgba(223, 226, 235, 0.88);
+  font-size: var(--font-ui);
+  line-height: 1.5;
+}
+
+.reco-field {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: 1rem;
+}
+
+.reco-field span {
+  color: var(--text-soft);
+  font-size: var(--font-label);
+  font-weight: 700;
+}
+
+.reco-field input,
+.reco-field select {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(77, 70, 53, 0.28);
+  background: rgba(10, 14, 20, 0.55);
+  color: var(--text);
+  padding: 0.75rem 0.875rem;
+  font-size: var(--font-body);
+}
+
+.reco-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.875rem;
+}
+
+.reco-result-copy {
+  display: grid;
+  gap: 0.875rem;
+  line-height: 1.6;
+}
+
+.reco-empty-state,
+.reco-result-summary {
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 60rem) {
+  .reco-layout {
+    grid-template-columns: 1fr;
+  }
+}

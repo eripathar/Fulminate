@@ -1,0 +1,27 @@
+.startup-gate.account-setup {
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: flex-start;
+}
+
+.account-setup__content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 400px);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-block: auto;
+  flex-shrink: 0;
+}
+
+.account-setup__content h1 { margin: 0 0 var(--size-24); }
+.account-setup__content p { line-height: 1.5; }
+.account-setup__content .welcome-card__continue { width: 100%; min-height: 44px; }
+.account-setup__locked { background: var(--color-control-disabled-bg); box-shadow: none; }
+.account-setup__locked input[readonly] { color: var(--color-text-muted); cursor: default; }
+.account-setup__choices { text-align: left; }
+.account-setup__choices h2 { font-size: var(--app-font-heading); }
+.account-setup__choices button { min-height: 44px; width: 100%; }
+.account-setup__choices li { margin-block: var(--size-8); line-height: 1.5; }
+.account-setup__choices code { overflow-wrap: anywhere; }

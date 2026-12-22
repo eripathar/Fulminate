@@ -1,0 +1,200 @@
+html {
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-canvas);
+  color-scheme: dark;
+}
+
+body { margin: 0; }
+html, body, #root { height: 100%; overflow: clip; }
+*, *::before, *::after { box-sizing: border-box; }
+
+.setup {
+  --setup-padding-inline: clamp(18px, 5vw, 30px);
+  height: 100%;
+  max-width: 720px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--color-surface-overlay);
+}
+
+.setup__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, auto) minmax(0, 1fr);
+  gap: var(--size-6);
+  padding: var(--size-16) var(--setup-padding-inline) var(--size-10);
+}
+
+.setup__header h1 {
+  margin: 0 0 5px;
+  font-size: clamp(28px, 6vw, 35px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.setup__header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.setup__header p {
+  /* Keep diagnostics from changing the layout. The log retains the full text. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 3em;
+  overflow: clip;
+}
+.setup__header[data-state="failed"] h1 { color: var(--color-danger-text); }
+.setup__header[data-state="complete"] h1 { color: var(--color-success-text); }
+
+.setup__progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-12);
+  color: var(--color-text-secondary);
+  font-size: var(--font-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.setup .workflow-activity--timeline { margin: 0; }
+.setup .workflow-activity__heading {
+  margin: var(--size-8) 0 var(--size-4);
+  font-size: var(--text-15);
+  font-weight: 650;
+}
+.setup .workflow-activity__list { padding: 0; overflow: visible; }
+.setup .workflow-activity__row {
+  grid-template-columns: var(--size-16) minmax(0, 1fr) auto;
+  padding-block: var(--size-4);
+}
+.setup .workflow-activity__state { grid-column: 3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.setup .workflow-activity__row--running > svg { color: var(--color-accent-text); }
+
+.setup__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.setup__details-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  padding-bottom: var(--size-4);
+}
+.setup__details-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--size-6);
+  margin-inline-end: auto;
+  min-height: var(--control-height-large);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.setup__details-toggle svg {
+  width: var(--size-16);
+  height: var(--size-16);
+  flex: none;
+}
+.setup__details-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.setup__details-toggle:hover { color: var(--color-text-primary); }
+.setup__copy-status { color: var(--color-text-secondary); font-size: var(--font-meta); }
+.setup__copy { flex: none; }
+
+.setup__details pre {
+  min-width: 0;
+  margin: 0;
+  padding: var(--size-8) var(--size-12);
+  border-radius: var(--app-radius-card);
+  background: var(--color-canvas-accent);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-text-muted) var(--color-canvas);
+  scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: var(--text-12)/1.55 Consolas, monospace;
+}
+.setup__log-empty { color: var(--color-text-secondary); }
+
+.setup__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-8);
+  padding: var(--size-10) var(--setup-padding-inline);
+  border-top: 1px solid var(--color-border-strong);
+}
+.setup--welcome { grid-template-rows: minmax(0, 1fr); }
+.setup__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--setup-padding-inline) var(--size-24);
+}
+.setup__welcome h1 {
+  margin: 0 0 46px;
+  font-size: clamp(var(--text-24), 11vw, var(--text-68));
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  font-weight: 700;
+}
+.setup__welcome h1 span { color: var(--color-accent-fill); }
+.setup__welcome-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-36);
+  width: 215px;
+  min-height: 60px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  font: 600 var(--text-18)/1.5 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+.setup__welcome-button svg { width: 17px; height: 17px; }
+.setup__welcome-button:hover:enabled { background: var(--ui-button-primary-bg-hover); }
+.setup__welcome-button:disabled {
+  background: var(--color-control-disabled-bg);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+.setup__actions button, .setup__copy {
+  min-height: var(--control-height-large);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 7px;
+  padding: 0 15px;
+  background: var(--color-canvas-accent);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.setup__actions button:hover:enabled, .setup__copy:hover:enabled { background: var(--color-surface-raised); }
+.setup__actions .setup__primary {
+  border-color: var(--color-accent-fill);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+.setup__actions .setup__primary:hover:enabled { background: var(--ui-button-primary-bg-hover); }
+.setup__actions button:disabled, .setup__copy:disabled {
+  border-color: var(--color-border-strong);
+  background: var(--color-control-disabled-bg);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+.setup :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }

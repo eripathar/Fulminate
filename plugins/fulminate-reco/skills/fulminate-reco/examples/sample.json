@@ -1,0 +1,108 @@
+{
+  "data": {
+    "gstin": "33ZZZCZ0000Z1Z8",
+    "rtnprd": "042025",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "33ZZZCY0000Z1Z9",
+          "trdnm": "Fictional Exact Supplies",
+          "inv": [
+            {
+              "inum": "EXACT-001",
+              "dt": "01-04-2025",
+              "val": 1180,
+              "typ": "R",
+              "rev": "N",
+              "itc": "Y",
+              "itcavl": "Y",
+              "items": [
+                {
+                  "txval": 1000,
+                  "igst": 0,
+                  "cgst": 90.0,
+                  "sgst": 90.0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "29ZZZCX0000Z1ZZ",
+          "trdnm": "Fictional Mismatch Supplies",
+          "inv": [
+            {
+              "inum": "MISMATCH-002",
+              "dt": "02-04-2025",
+              "val": 944,
+              "typ": "R",
+              "rev": "N",
+              "itc": "Y",
+              "itcavl": "Y",
+              "items": [
+                {
+                  "txval": 800,
+                  "igst": 0,
+                  "cgst": 72.0,
+                  "sgst": 72.0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "24ZZZCV0000Z1Z4",
+          "trdnm": "Fictional Return Supplies",
+          "inv": [
+            {
+              "inum": "RETURN-005",
+              "dt": "05-04-2025",
+              "val": 295,
+              "typ": "R",
+              "rev": "N",
+              "itc": "Y",
+              "itcavl": "Y",
+              "items": [
+                {
+                  "txval": 250,
+                  "igst": 0,
+                  "cgst": 22.5,
+                  "sgst": 22.5,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "33ZZZCY0000Z1Z9",
+          "trdnm": "Fictional Exact Supplies",
+          "nt": [
+            {
+              "dt": "15-04-2025",
+              "val": 590,
+              "typ": "C",
+              "rev": "N",
+              "itc": "Y",
+              "itcavl": "Y",
+              "items": [
+                {
+                  "txval": 500,
+                  "igst": 0,
+                  "cgst": 45.0,
+                  "sgst": 45.0,
+                  "cess": 0
+                }
+              ],
+              "ntnum": "CREDIT-004"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

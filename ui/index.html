@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#10141a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <meta name="description" content="Fulminate - Automate. Evolve." />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Fulminate</title>
+    <script src="/theme-bootstrap.js"></script>
+    <style>
+      :root,
+      :root[data-theme="dark"] {
+        --bg: #08080a;
+        --surface: rgba(24, 28, 34, 0.9);
+        --border: rgba(255, 198, 55, 0.18);
+        --gold: #ffc637;
+        --text: #dfe2eb;
+        --muted: rgba(208, 197, 175, 0.72);
+      }
+      :root[data-theme="light"] {
+        --bg: #f6f1e7;
+        --surface: rgba(255, 252, 247, 0.94);
+        --border: rgba(120, 87, 0, 0.2);
+        --gold: #785700;
+        --text: #1d2633;
+        --muted: #58616d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #root {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+      }
+      body {
+        min-height: 100vh;
+        overflow: hidden;
+        color: var(--text);
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      }
+      .boot-scene,
+      .boot-atmosphere,
+      .boot-center,
+      .boot-canvas {
+        position: absolute;
+        inset: 0;
+      }
+      .boot-scene {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .boot-atmosphere {
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 50%, rgba(184, 134, 11, 0.08) 0%, transparent 60%),
+          radial-gradient(circle at 20% 30%, rgba(64, 115, 158, 0.05) 0%, transparent 40%),
+          linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+        filter: blur(80px);
+      }
+      :root[data-theme="light"] .boot-atmosphere {
+        background:
+          radial-gradient(circle at 50% 50%, rgba(217, 164, 0, 0.12) 0%, transparent 60%),
+          radial-gradient(circle at 20% 30%, rgba(94, 123, 151, 0.08) 0%, transparent 40%),
+          linear-gradient(to bottom, transparent, rgba(58, 45, 24, 0.08));
+      }
+      .boot-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .boot-pulse {
+        width: min(50vw, 32rem);
+        height: min(50vw, 32rem);
+        border-radius: 999px;
+        opacity: 0.4;
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 70%);
+        animation: boot-pulse-slow 12s infinite ease-in-out;
+      }
+      .boot-canvas {
+        pointer-events: none;
+      }
+      .boot-box {
+        position: relative;
+        z-index: 2;
+        width: min(460px, calc(100vw - 48px));
+        min-height: 248px;
+        padding: 32px 28px;
+        border: 1px solid rgba(255, 198, 55, 0.12);
+        border-radius: 24px;
+        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.02);
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        animation: boot-box-fade 3s ease-out forwards;
+      }
+      :root[data-theme="light"] .boot-box {
+        background: rgba(255, 252, 247, 0.82);
+        border-color: rgba(120, 87, 0, 0.18);
+        box-shadow: 0 24px 60px rgba(58, 45, 24, 0.14);
+      }
+      .boot-box::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .boot-brand {
+        color: var(--gold);
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+      .boot-title {
+        margin: 18px 0 8px;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .boot-meta {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .boot-bar {
+        margin-top: 24px;
+        height: 6px;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        opacity: 0;
+        animation: boot-progress-reveal 0.4s ease-out 3s forwards;
+      }
+      .boot-bar::after {
+        content: "";
+        display: block;
+        width: 36%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        animation: boot-sweep 1.2s ease-in-out infinite;
+      }
+      @keyframes boot-pulse-slow {
+        0%, 100% { transform: scale(1); opacity: 0.3; }
+        50% { transform: scale(1.1); opacity: 0.5; }
+      }
+      @keyframes boot-box-fade {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes boot-progress-reveal {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes boot-sweep {
+        from { transform: translateX(-120%); }
+        to { transform: translateX(320%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-pulse,
+        .boot-bar::after {
+          animation: none !important;
+        }
+        .boot-canvas {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; color: #ffc637; background: #08080a; font-family: system-ui, sans-serif;">
+        <p style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">JavaScript is Required</p>
+        <p style="color: #dfe2eb; margin: 0;">Fulminate requires JavaScript to run. Please enable JavaScript in your browser settings.</p>
+      </div>
+    </noscript>
+    <div id="root">
+      <div class="boot-scene">
+        <div class="boot-atmosphere"></div>
+        <div class="boot-center"><div class="boot-pulse"></div></div>
+        <canvas id="boot-dust" class="boot-canvas" aria-hidden="true"></canvas>
+        <div class="boot-center">
+          <div class="boot-box">
+            <div class="boot-brand">Fulminate</div>
+            <div class="boot-title">Warming up.</div>
+            <div class="boot-meta">The app will open shortly.</div>
+            <div class="boot-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const bootCanvas = document.getElementById("boot-dust");
+      const bootCtx = bootCanvas?.getContext("2d");
+      const particleCount = 84;
+      let particles = [];
+
+      function stopBootDust() {
+        window.removeEventListener("resize", resizeBootCanvas);
+      }
+
+      function resetParticle(width, height) {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 0.9 + 0.1,
+          speedX: (Math.random() - 0.5) * 0.2,
+          speedY: (Math.random() - 0.5) * 0.2,
+          opacity: Math.random() * 0.3 + 0.2,
+        };
+      }
+
+      function resizeBootCanvas() {
+        if (!bootCanvas) return;
+        bootCanvas.width = window.innerWidth;
+        bootCanvas.height = window.innerHeight;
+        particles = Array.from({ length: particleCount }, () => resetParticle(bootCanvas.width, bootCanvas.height));
+      }
+
+      function animateBootDust() {
+        if (!bootCanvas || !bootCtx) return;
+        if (!bootCanvas.isConnected) {
+          stopBootDust();
+          return;
+        }
+        bootCtx.clearRect(0, 0, bootCanvas.width, bootCanvas.height);
+        for (const particle of particles) {
+          particle.x += particle.speedX;
+          particle.y += particle.speedY;
+          if (particle.x < 0) particle.x = bootCanvas.width;
+          if (particle.x > bootCanvas.width) particle.x = 0;
+          if (particle.y < 0) particle.y = bootCanvas.height;
+          if (particle.y > bootCanvas.height) particle.y = 0;
+
+          bootCtx.beginPath();
+          bootCtx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          bootCtx.fillStyle = `rgba(212, 175, 55, ${particle.opacity})`;
+          bootCtx.shadowBlur = particle.size > 0.6 ? 2 : 0;
+          bootCtx.shadowColor = "rgba(255, 215, 0, 0.2)";
+          bootCtx.fill();
+        }
+        window.requestAnimationFrame(animateBootDust);
+      }
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.addEventListener("resize", resizeBootCanvas);
+        resizeBootCanvas();
+        animateBootDust();
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

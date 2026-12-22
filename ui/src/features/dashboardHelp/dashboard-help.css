@@ -1,0 +1,207 @@
+.driver-popover.fulminate-live-guide {
+  z-index: 1000000000;
+  width: min(340px, calc(100vw - 20px));
+  max-width: min(340px, calc(100vw - 20px));
+  padding: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--app-radius-modal, 8px);
+  box-shadow: var(--shadow-raised);
+  animation: fulminate-guide-arrive 220ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.fulminate-live-guide .driver-popover-title {
+  font: 650 1.04rem/1.3 var(--font-ui, system-ui);
+  padding-inline-end: 1.25rem;
+}
+.fulminate-live-guide .driver-popover-description {
+  font: .91rem/1.5 var(--font-ui, system-ui);
+  color: var(--color-text-secondary);
+}
+.fulminate-live-guide .driver-popover-progress-text { color: var(--color-text-secondary); }
+.fulminate-live-guide .driver-popover-close-btn { color: inherit; }
+.fulminate-live-guide .driver-popover-footer button {
+  font: 600 .82rem/1.2 var(--font-ui, system-ui);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--app-radius-control, 4px);
+  min-height: 34px;
+  text-shadow: none;
+}
+.fulminate-live-guide .driver-popover-footer .driver-popover-next-btn {
+  color: var(--color-on-accent);
+  background: var(--color-accent-fill);
+  border-color: var(--color-accent-fill);
+}
+.fulminate-live-guide .driver-popover-arrow { display: none; }
+
+.fulminate-guide-progress {
+  display: flex;
+  gap: 4px;
+  margin: 0 21px 12px 0;
+}
+.fulminate-guide-progress span {
+  flex: 1 1 0;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+}
+.fulminate-guide-progress [data-reached] { background: var(--color-accent-border); }
+.fulminate-guide-progress [data-current]::after {
+  display: block;
+  height: 100%;
+  content: "";
+  background: var(--color-accent-fill);
+  transform-origin: left;
+  animation: fulminate-guide-progress-in 325ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.fulminate-guide-help-fallback, .fulminate-guide-resume, .fulminate-guide-completion {
+  position: fixed;
+  z-index: 1000000001;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+}
+.fulminate-guide-resume { display: flex; gap: .35rem; }
+.fulminate-guide-help-fallback, .fulminate-guide-resume > button, .fulminate-guide-completion {
+  color: var(--color-text-primary);
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border-strong);
+}
+.fulminate-guide-completion {
+  padding: .65rem 1rem;
+  border-color: var(--color-accent-border);
+  border-radius: var(--app-radius-modal, 8px);
+  box-shadow: var(--shadow-raised);
+  animation: fulminate-guide-arrive 260ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.driver-active .fulminate-guide-help-fallback { visibility: hidden; }
+
+.fulminate-workflow-dialog {
+  width: min(47rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: .85rem 1rem 1rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  font-family: var(--font-ui, system-ui);
+  box-shadow: var(--shadow-modal);
+  animation: fulminate-guide-arrive 260ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.fulminate-workflow-dialog::backdrop { background: rgb(0 0 0 / .63); }
+.fulminate-workflow-dialog > header { display: flex; justify-content: flex-end; margin-bottom: .55rem; }
+.fulminate-workflow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+
+.fulminate-workflow-option {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  grid-template-rows: auto 1fr auto;
+  gap: .35rem;
+  width: 100%;
+  min-height: 111px;
+  padding: .75rem;
+  text-align: start;
+  font: 650 .92rem/1.35 var(--font-ui, system-ui);
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--app-radius-card, 8px);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.fulminate-workflow-option:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-accent-fill));
+  border-color: var(--color-accent-border);
+  transform: translateY(-2px);
+}
+.fulminate-workflow-option:active:not(:disabled) { transform: translateY(0); }
+.fulminate-workflow-option:disabled { cursor: default; opacity: .6; }
+.fulminate-workflow-label { font-size: 1rem; font-weight: 650; }
+.fulminate-workflow-detail { font-size: .8rem; font-weight: 400; color: var(--color-text-secondary); }
+.fulminate-workflow-card-footer {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: 100%;
+  min-height: 20px;
+  margin-top: .15rem;
+}
+.fulminate-workflow-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-inline-start: auto;
+  color: var(--color-accent-text);
+  font-size: .82rem;
+}
+.fulminate-workflow-action::after {
+  content: "";
+  width: .38rem;
+  height: .38rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.fulminate-workflow-option:disabled .fulminate-workflow-action::after { display: none; }
+.fulminate-workflow-complete {
+  padding: 2px 6px;
+  color: var(--color-accent-text);
+  background: var(--color-accent-subtle);
+  border-radius: 4px;
+  font-size: .68rem;
+}
+
+.fulminate-live-guide button:focus-visible, .fulminate-workflow-option:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.fulminate-spotlight-back { margin-top: .65rem; min-height: 34px; }
+.fulminate-guide-notices .fulminate-guide-hide-detailed { display: none !important; }
+.fulminate-guide-spotlight .driver-active-element {
+  outline: 1px solid var(--color-accent-border);
+  outline-offset: 2px;
+}
+.fulminate-guide-spotlight .fulminate-spotlight-choice {
+  box-shadow: inset 0 0 0 1px var(--color-accent-border);
+}
+.fulminate-guide-spotlight .fulminate-spotlight-choice:hover {
+  box-shadow: inset 0 0 0 1px var(--color-accent-fill);
+}
+.fulminate-guide-featured.driver-active-element {
+  outline: 2px solid var(--color-accent-fill);
+  outline-offset: 3px;
+}
+.fulminate-guide-filled { animation: fulminate-guide-fill .65s ease-out; }
+body.fulminate-guide-transition::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999999997;
+  pointer-events: none;
+  background: rgb(0 0 0 / .55);
+}
+@keyframes fulminate-guide-arrive {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fulminate-guide-progress-in { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+@keyframes fulminate-guide-fill {
+  from { box-shadow: 0 0 0 3px var(--color-focus-ring); }
+  to { box-shadow: 0 0 0 0 transparent; }
+}
+@media (max-width: 600px) {
+  .fulminate-workflow-list { grid-template-columns: 1fr; }
+  .fulminate-workflow-option { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.fulminate-live-guide, .fulminate-workflow-dialog, .fulminate-guide-completion,
+  .fulminate-guide-progress [data-current]::after,
+  .fulminate-guide-filled { animation: none; }
+  .fulminate-workflow-option { transition: none; }
+  .fulminate-workflow-option:hover:not(:disabled) { transform: none; }
+}

@@ -1,0 +1,14 @@
+name: Full - Desktop
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    uses: ./.github/workflows/packaging.yml
+    with:
+      variant: Desktop

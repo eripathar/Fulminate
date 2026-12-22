@@ -1,0 +1,77 @@
+name: Setup - Verify ZIPs (run ID)
+on:
+  workflow_dispatch:
+    inputs:
+      packaging_run_id:
+        description: Successful Setup Lite Portable packaging run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Resolve packaging run and GitHub artifact digests
+        id: package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_RUN: ${{ inputs.packaging_run_id }}
+        run: |
+          if ($env:PACKAGE_RUN -cnotmatch '^[1-9][0-9]{0,19}$') { throw 'Invalid packaging run ID.' }
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:PACKAGE_RUN" | ConvertFrom-Json
+          $allowed = @(
+            '.github/workflows/packaging-setup-lite-portable.yml',
+            '.github/workflows/packaging-setup-lite-portable-desktop.yml',
+            '.github/workflows/packaging-setup-lite-portable-webserver.yml'
+          )
+          if ($LASTEXITCODE -ne 0 -or -not $run.path -or $allowed -notcontains $run.path.Split('@')[0] -or
+              $run.conclusion -ne 'success' -or $run.event -ne 'workflow_dispatch' -or
+              $run.head_sha -cnotmatch '^[0-9a-f]{40}$') {
+            throw 'Expected a successful manual Setup Lite Portable packaging run in this repository.'
+          }
+          $listing = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:PACKAGE_RUN/artifacts" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not list the packaging run artifacts.' }
+          $outputs = @("source_sha=$($run.head_sha)")
+          foreach ($artifact in $listing.artifacts) {
+            $variant = [regex]::Match($artifact.name, '^fulminate-(desktop|webserver)-setup-lite-portable-win-x64-v.+\.zip$').Groups[1].Value
+            if ($artifact.expired -or -not $variant -or $artifact.digest -cnotmatch '^sha256:[0-9a-f]{64}$') {
+              throw 'Unexpected or expired artifact in the packaging run.'
+            }
+            $outputs += "${variant}_sha256=$($artifact.digest.Substring(7))"
+          }
+          if ($outputs.Count -lt 2) { throw 'The packaging run has no ZIP artifacts.' }
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value $outputs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          run-id: ${{ inputs.packaging_run_id }}
+          github-token: ${{ github.token }}
+          pattern: fulminate-*-setup-lite-portable-win-x64-v*.zip
+          merge-multiple: true
+          path: ${{ runner.temp }}/fulminate-setup-lite-portable-artifacts
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ steps.package.outputs.source_sha }}
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.13.2'
+      - name: Verify ZIP identity and extract
+        shell: pwsh
+        env:
+          DESKTOP_HASH: ${{ steps.package.outputs.desktop_sha256 }}
+          WEBSERVER_HASH: ${{ steps.package.outputs.webserver_sha256 }}
+        run: |
+          $hashes = @()
+          if ($env:DESKTOP_HASH) { $hashes += @('--desktop-sha256', $env:DESKTOP_HASH) }
+          if ($env:WEBSERVER_HASH) { $hashes += @('--webserver-sha256', $env:WEBSERVER_HASH) }
+          python -B build/setup-lite-portable/verify_artifacts.py --artifacts (Join-Path $env:RUNNER_TEMP 'fulminate-setup-lite-portable-artifacts') @hashes --destination (Join-Path $env:RUNNER_TEMP 'Fulminate Setup Lite Portable Tests')
+          if ($LASTEXITCODE -ne 0) { throw 'Distributed ZIP verification failed.' }
+      - name: Test extracted packages
+        shell: pwsh
+        run: ./build/setup-lite-portable/verify-packages.ps1 -ExtractedRoot (Join-Path $env:RUNNER_TEMP 'Fulminate Setup Lite Portable Tests')

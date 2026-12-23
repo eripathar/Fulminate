@@ -45,6 +45,7 @@ fn exact_python_from_executable(path: &Path) -> Option<PathBuf> {
         return None;
     }
     let mut command = Command::new(path);
+    command.env("PYTHONIOENCODING", "utf-8");
     command.args(python_probe_args());
     run_probe(&mut command)
 }

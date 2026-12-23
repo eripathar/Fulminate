@@ -1,4 +1,11 @@
 {
   "latest_version": "0.63.0a0",
-  "announcements": []
+  "announcements": [
+    {
+      "id": "fulminate-0-63-0a0-release",
+      "title": "Fulminate pre-alpha is available",
+      "message": "Windows and Reco downloads are available on GitHub Releases.",
+      "expires": "2027-01-06"
+    }
+  ]
 }
